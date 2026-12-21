@@ -13,5 +13,25 @@
                 {{ .Name | safeHTML }}
             </a>
         {{ end }}
+
+        <button type="button" id="font-switch" aria-pressed="false" hidden>handwriting</button>
+
+        <script>
+            const root = document.documentElement;
+            const button = document.getElementById("font-switch");
+            button.hidden = false;
+            button.setAttribute("aria-pressed", root.dataset.font === "hand");
+            button.addEventListener("click", () => {
+                const hand = root.dataset.font !== "hand";
+                if (hand) {
+                    root.dataset.font = "hand";
+                    localStorage.setItem("font", "hand");
+                } else {
+                    delete root.dataset.font;
+                    localStorage.removeItem("font");
+                }
+                button.setAttribute("aria-pressed", hand);
+            });
+        </script>
     </nav>
 </header>

@@ -11,7 +11,18 @@ html {
     color: c.$grey-100;
     background-color: c.$grey-00;
 
-    font-family: f.$font-main;
+    --font-prose: #{f.$font-prose};
+    --font-monospace: #{f.$font-monospace};
+
+    font-family: var(--font-prose);
+    line-height: 1.5;
+}
+
+html[data-font="hand"] {
+    --font-prose: #{f.$font-prose-hand};
+    --font-monospace: #{f.$font-monospace-hand};
+
+    line-height: normal;
 }
 
 body {
@@ -42,7 +53,7 @@ a[href^="#"]::after {
 
 pre,
 code {
-    font-family: f.$font-monospace;
+    font-family: var(--font-monospace);
 
     color: #abb2bf;
     background-color: #282c34;
@@ -50,7 +61,7 @@ code {
 
 a.footnote-ref,
 a.footnote-backref {
-    font-family: f.$font-monospace;
+    font-family: var(--font-monospace);
     text-decoration: none;
 
     &::before {
@@ -118,10 +129,12 @@ h6 {
 header {
     nav {
         font-size: s.$text-nav;
+        font-family: f.$font-heading;
 
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        justify-content: end;
         gap: 0.5em;
         padding: 1em 0;
 
@@ -146,13 +159,31 @@ header {
         .logo[aria-current="page"] {
             animation: 10s ease-in-out both infinite "float";
         }
+
+        // Make the font-switch button keep its dimensions on toggling
+        line-height: normal;
+
+        #font-switch {
+            padding: 0 0.5em;
+
+            font: inherit;
+            font-size: 1rem;
+            color: c.$purple;
+
+            background: none;
+            border: 1px solid currentColor;
+            border-radius: 5px;
+            cursor: pointer;
+
+            &[aria-pressed="true"] {
+                color: c.$pink;
+            }
+        }
     }
 }
 
 main {
     flex: 1;
-
-    line-height: 1.5;
 
     p {
         margin: 1em 0;
@@ -621,6 +652,7 @@ ul.cards {
             margin: 0.5em 0;
 
             font-size: s.$text-title;
+            font-family: f.$font-heading;
             text-decoration: none;
         }
 

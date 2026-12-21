@@ -20,6 +20,15 @@
 
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Montserrat:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
+        <link rel="preload" href="/fonts/ReiHand-Regular.otf" as="font" type="font/otf" crossorigin>
+        <link rel="preload" href="/fonts/ReiHand-Bold.otf" as="font" type="font/otf" crossorigin>
+
+        <script>
+            if (localStorage.getItem("font") === "hand") {
+                document.documentElement.dataset.font = "hand";
+            }
+        </script>
+
         {{ $scssOptions := (dict "transpiler" "dartsass" "outputStyle" "compressed") }}
         {{ $scss := resources.Get "scss/index.scss" }}
         {{ $style := $scss | css.Sass $scssOptions }}
