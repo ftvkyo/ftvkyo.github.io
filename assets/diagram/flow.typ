@@ -51,6 +51,7 @@
 // - `label-side: top` to put the label beside the link, `label-pos: 30%` to move it along
 #let edge(path, ..text, hue: soft, label-side: center) = {
   let parts = path.split()
+  ((names: parts.chunks(2).map(array.first)),)
   for i in range(0, parts.len() - 2, step: 2) {
     let (from, marks, to) = parts.slice(i, i + 3)
     fletcher.edge(
@@ -62,6 +63,7 @@
 
 // A dotted line around boxes, with a title on it; `pad` leaves room, such as for a group inside
 #let group(hue, title, ..names, pad: 20pt) = {
+  ((names: names.pos()),)
   let title = if type(title) == str { hand(12, title.replace(" ", sym.space.nobreak), fill: hue) } else { title }
   fletcher.node(
     enclose: names.pos().map(label),
@@ -81,6 +83,12 @@
   let missing = boxes.keys().filter(name => name not in rows.flatten())
   assert(missing == (), message: "not in the grid: " + missing.join(", "))
 
+  // Links and groups bring the names they use, next to what fletcher draws
+  let parts = links.pos().flatten()
+  for name in parts.filter(part => type(part) == dictionary).map(part => part.names).flatten() {
+    assert(name in boxes, message: "no box named " + name)
+  }
+
   let columns = calc.max(..rows.map(array.len))
   fletcher.diagram(
     node-fill: card, node-corner-radius: 5pt, node-inset: 9pt, node-outset: 4pt,
@@ -91,6 +99,6 @@
         if name != none { place-box((x + (columns - row.len()) / 2, y), name, ..boxes.at(name)) }
       }
     },
-    ..links,
+    parts.filter(part => type(part) != dictionary), ..links.named(),
   )
 }
