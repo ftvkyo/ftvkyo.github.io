@@ -1,6 +1,9 @@
-// Only in `hugo server`: shows changes in place
+// Only in `hugo server`: shows changes in place, and mistakes above the last good page
 
 let last;
+const banner = document.createElement("div");
+banner.className = "problem banner";
+
 
 /////////////
 // Changes //
@@ -65,14 +68,56 @@ function show(page) {
 }
 
 
+//////////////
+// Mistakes //
+//////////////
+
+// Hugo's message is a chain of places and reasons: the last ones are the closest to the mistake
+function explain(page) {
+    const text = page.querySelector(".error").textContent.trim();
+    const places = [...text.matchAll(/"([^"\s]+:\d+:\d+)": /g)].map(match => match[1]);
+    const place = places.findLast(place => place.includes(".md:")) ?? places.at(-1) ?? "";
+    // For front matter, Hugo repeats its first lines with other numbers
+    const reason = text.split(/"[^"\s]+:\d+:\d+": /).at(-1).replace(/^\[\d+:\d+\] (.*)[^]*/, "$1");
+    const lines = [...page.querySelectorAll(".filename")].find(name => place && name.textContent.includes(place));
+
+    const [strong, code] = ["strong", "code"].map(tag => document.createElement(tag));
+    strong.textContent = reason;
+    code.textContent = place;
+    warn(strong, document.createElement("br"), code, ...lines ? [document.importNode(lines.nextElementSibling, true)] : []);
+}
+
+function warn(...message) {
+    const next = banner.cloneNode();
+    next.append(...message);
+    if (!next.isEqualNode(banner)) banner.replaceChildren(...next.childNodes);
+    if (!banner.isConnected) document.body.prepend(banner);
+}
+
+
 ////////////
 // Server //
 ////////////
 
 async function update() {
-    const response = await fetch(location.pathname, { cache: "no-store" });
+    let response;
+    try {
+        response = await fetch(location.pathname, { cache: "no-store" });
+    } catch {
+        // A mistake stays on screen while Hugo starts again
+        if (!banner.isConnected) warn("Hugo is not running, or is starting again");
+        return;
+    }
+
     const page = new DOMParser().parseFromString(await response.text(), "text/html");
-    if (response.status === 500) return location.reload();
+    if (response.status === 500) return explain(page);
+    if (banner.isConnected) {
+        banner.remove();
+        // LiveReload does not say that a stylesheet is right again
+        for (const link of document.querySelectorAll("link[rel=stylesheet]")) {
+            link.href = `${link.href.split("?")[0]}?${Date.now()}`;
+        }
+    }
     if (last) show(page);
     last = page;
 }
@@ -93,3 +138,14 @@ window.LiveReloadPluginPreview = class {
         return true;
     }
 };
+
+// LiveReload waits longer and longer for a server that went away
+let polling;
+document.addEventListener("LiveReloadDisconnect", () => {
+    clearInterval(polling);
+    polling = setInterval(enqueue, 200);
+});
+document.addEventListener("LiveReloadConnect", () => {
+    clearInterval(polling);
+    enqueue();
+});

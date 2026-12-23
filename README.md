@@ -12,9 +12,16 @@ This shows the site at `localhost:1313`, drafts included, and follows every chan
 nix-shell --run 'python3 diagrams.py hugo server -D'
 ```
 
-`diagrams.py` draws the diagrams in posts with [typst](https://typst.app) and [fletcher](https://typst.app/universe/package/fletcher).
+Changes appear in place, without a reload; with `--navigateToChanged`, the browser also goes to the page that changed.
 
-A mistake in a diagram, in maths, in a link inside the site or in raw HTML shows up on the page with its line, and fails `nix-build`.
+A mistake says what it is and where, and goes away once it is fixed:
+
+- in a diagram, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails `nix-build`
+- in front matter, a shortcode, a template or a style, it stops Hugo, and shows up above the last good page
+
+### Diagrams
+
+`diagrams.py` draws the diagrams in posts with [typst](https://typst.app) and [fletcher](https://typst.app/universe/package/fletcher).
 
 ````md
 ```diagram {alt="The laptop syncs with the server, which is backed up" caption="My network"}
