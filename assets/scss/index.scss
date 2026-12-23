@@ -544,6 +544,11 @@ aside {
 
 .cow {
     font-variant-ligatures: none;
+
+    // The handwritten cow is 26.5em wide: shrink it on narrow screens so that all of it is visible
+    html[data-font="hand"] & pre {
+        font-size: min(1rem, (100vw - 2rem) / 26.5);
+    }
 }
 
 .socials {
