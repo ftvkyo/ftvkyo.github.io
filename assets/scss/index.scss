@@ -370,6 +370,12 @@ figure {
     }
 }
 
+// Photos have about the same area whatever their shape, `--ratio`, and fit in the window
+figure.photo {
+    width: min(100%, s.$photo-side * sqrt(var(--ratio)), 70vh * var(--ratio));
+    margin-inline: auto;
+}
+
 input {
     padding: 0 0.5em;
 

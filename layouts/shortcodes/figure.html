@@ -15,7 +15,7 @@
   {{- /* A build reports this once per file instead, from the home page */ -}}
   {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
 
-  <figure>
+  <figure{{ if $photo }} class="photo" style="--ratio: {{ div (float .Width) .Height }}"{{ end }}>
     <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}"
       {{- if $photo }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }} loading="lazy">
     {{- with $caption }}

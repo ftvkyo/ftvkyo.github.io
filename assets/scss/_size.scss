@@ -1,5 +1,8 @@
 $line-width: min(48rem, 100% - 2em);
 
+// The side of a square photo
+$photo-side: 31rem;
+
 // The nav is just over 16em wide: shrink it on narrow screens so that it stays on one line
 $text-nav: min(1.5rem, (100vw - 2rem) / 16.5);
 $text-title: 1.5rem;
