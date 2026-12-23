@@ -1,0 +1,5 @@
+{{- /* Figures side by side, all of the same height */ -}}
+{{- $ratios := .Store.Get "ratios" | default 1 -}}
+<div class="row" style="--ratios: {{ $ratios }}">
+{{ replace .Inner "RATIOS" (string $ratios) | safeHTML }}
+</div>

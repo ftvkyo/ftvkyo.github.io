@@ -17,7 +17,7 @@ Alt+click on a paragraph opens it in Emacs, if its server runs.
 
 A mistake says what it is and where, and goes away once it is fixed:
 
-- in a diagram, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails `nix-build`
+- in a diagram, in an image, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails `nix-build`
 - in front matter, a shortcode, a template or a style, it stops Hugo, and shows up above the last good page
 
 ### Diagrams
@@ -78,6 +78,26 @@ A `chart` block is the same, but with [gribouille](https://m.canouil.dev/griboui
 - Larger data goes to `assets/diagram/data/`: `data: csv("/data/walks.csv", row-type: dictionary)`, or `json`
   - all in a CSV is text, so numbers need `aes(y: as-numeric("km"))`
 - `assets/diagram/chart.typ` has the style, and `breaks-months` for an axis with dates
+
+### Images
+
+An image goes in `assets/img/<path of the page>/`, and in the page:
+
+```md
+{{< figure src=`desk.webp` caption=`My desk` >}}
+```
+
+`caption` can have markdown, and is also the text for those who can't see the image, unless `alt` says something else.
+Photos get their size and their smaller files from the build, so they can be as large as the camera made them.
+
+Figures inside a `row` are side by side on wide screens, all of the same height:
+
+```md
+{{< row >}}
+{{< figure src=`desk.webp` caption=`My desk` >}}
+{{< figure src=`chair.webp` caption=`My chair` >}}
+{{< /row >}}
+```
 
 ## SVG optimization
 

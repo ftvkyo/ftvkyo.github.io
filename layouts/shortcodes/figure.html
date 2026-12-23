@@ -3,14 +3,26 @@
 {{- $caption := .Get "caption" | markdownify -}}
 {{- $alt := or (.Get "alt") (plainify $caption) -}}
 {{- $loading := cond (and (eq .Ordinal 0) (not .Parent)) "eager" "lazy" -}}
+{{- /* Hugo does not know the line of a nested shortcode */ -}}
+{{- $position := (or .Parent .).Position -}}
 
 {{- with partial "figure-resource.html" (dict "page" .Page "src" $src) -}}
-  {{- if not $alt }}{{ warnf "%s: no `alt` or `caption` for `%s`" $.Position $src }}{{ end -}}
+  {{- if not $alt }}{{ warnf "%s: no `alt` or `caption` for `%s`" $position $src }}{{ end -}}
   {{- /* A build reports this once per file instead, from the home page */ -}}
-  {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
+  {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $position) }}{{ end -}}
 
   {{- $photo := false -}}
   {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $photo = partial "photo.html" . }}{{ end -}}
+  {{- $sizes := and $photo $photo.sizes -}}
+
+  {{- with $.Parent -}}
+    {{- if eq .Name "row" -}}
+      {{- /* The row knows the sum of all ratios only after its figures, and then replaces RATIOS */ -}}
+      {{- $ratio := or (and $photo $photo.ratio) 1.0 -}}
+      {{- .Store.Add "ratios" $ratio -}}
+      {{- $sizes = printf "(min-width: 40em) calc(min(100vw - 2rem, 48rem, 70vh * RATIOS) * %g / RATIOS), %s" $ratio $sizes -}}
+    {{- end -}}
+  {{- end -}}
 
   {{- $large := or (and $photo $photo.large) . -}}
   {{- $.Page.Store.Add "figures" 1 -}}
@@ -19,7 +31,7 @@
   <figure{{ with $photo }} class="photo" style="--ratio: {{ .ratio }}"{{ end }}>
     <button class="view" type="button" popovertarget="{{ $id }}" title="View larger">
       {{- with $photo }}
-      <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ .sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+      <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ $sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
       {{- else }}
       <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
       {{- end }}
@@ -35,5 +47,5 @@
     </div>
   </figure>
 {{- else -}}
-  {{- partial "problem.html" (dict "position" .Position "message" (printf "no image `%s`" $src)) -}}
+  {{- partial "problem.html" (dict "position" $position "message" (printf "no image `%s`" $src)) -}}
 {{- end -}}
