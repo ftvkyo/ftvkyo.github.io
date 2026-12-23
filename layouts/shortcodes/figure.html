@@ -10,6 +10,8 @@
   {{- $height := .Get "height" -}}
   {{- with partial "figure-resource.html" (dict "page" .Page "src" $src) -}}
     {{- $image := . -}}
+    {{- /* A build reports this once per file instead, from the home page */ -}}
+    {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
     {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
       {{- /* The column is ~650px wide; 1600px leaves room for 2x screens */ -}}
       {{- if gt .Width 1600 }}{{ $image = .Resize "1600x webp q80" }}{{ end -}}

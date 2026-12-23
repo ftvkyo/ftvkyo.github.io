@@ -1,4 +1,6 @@
 {{ define "main" }}
+    {{ partialCached "check-locations.html" . }}
+
     {{ if .Title }}
         <h1>{{ .Title }}</h1>
     {{ end }}

@@ -97,3 +97,22 @@ cwebp "FILENAME.jpg" -o "FILENAME.webp" -q 80 -m 6
 # Bulk:
 for i in ./*.jpg ; do cwebp "$i" -o "${i/.jpg/.webp}" -q 80 -m 6 ; done
 ```
+
+## Photos with a location
+
+Phones write the place where a photo was taken into its file, and this repository is public.
+A build fails on every image in `assets/` and `content/` that has a location; `hugo server` lists them on the home page, and shows each one where it is used.
+
+Using tool [`exiftool`](https://exiftool.org/).
+
+List the photos that have a location, without showing it:
+
+```sh
+exiftool -q -r -if '$gpslatitude or $gpslongitude' -p '$directory/$filename' assets content static
+```
+
+Remove the location from a photo; its pixels and orientation stay as they are:
+
+```sh
+exiftool "-gps*=" -overwrite_original FILE
+```

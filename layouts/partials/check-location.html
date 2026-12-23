@@ -1,0 +1,9 @@
+{{- /* Refuses a photo that says where it was taken: `photo` is its resource, `file` its path, `position` where to report it */ -}}
+{{- if reflect.IsImageResourceWithMeta .photo -}}
+  {{- with .photo.Meta -}}
+    {{- if or .Lat .Long -}}
+      {{- $fix := printf `exiftool "-gps*=" -overwrite_original "%s"` $.file -}}
+      {{- partial "problem.html" (dict "position" $.position "message" (printf "the photo has a location, remove it with `%s`" $fix)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

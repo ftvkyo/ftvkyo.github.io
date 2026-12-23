@@ -21,6 +21,12 @@ weight = 1
 minifyOutput = true
 
 
+[imaging.meta]
+# Hugo hides locations by default, and `check-location.html` looks for them.
+fields = ["GPS*"]
+sources = ["exif", "xmp"]
+
+
 [markup]
 # Reference: https://gohugo.io/getting-started/configuration-markup/
 

@@ -1,0 +1,14 @@
+{{- /* Checks every image in assets/ and content/, used by a page or not */ -}}
+{{- range resources.Match "**" -}}
+  {{- $file := print "assets" .Name -}}
+  {{- partial "check-location.html" (dict "photo" . "file" $file "position" $file) -}}
+{{- end -}}
+{{- range hugo.Sites -}}
+  {{- range .Pages -}}
+    {{- $dir := or (and .File .File.Dir) .Path -}}
+    {{- range .Resources.ByType "image" -}}
+      {{- $file := path.Join "content" $dir .Name -}}
+      {{- partial "check-location.html" (dict "photo" . "file" $file "position" $file) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
