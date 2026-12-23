@@ -1,0 +1,32 @@
+{{- /* What Hugo does with links by itself, and a check that those inside the site lead somewhere */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $href := $url.String -}}
+{{- $problem := "" -}}
+{{- if hasPrefix $href "#" -}}
+  {{- $href = print .PageInner.RelPermalink $href -}}
+  {{- $id := $url.Fragment -}}
+  {{- if and $id (not (or (.PageInner.Fragments.Identifiers.Contains $id) (in .PageInner.RawContent (printf "id=%q" $id)))) -}}
+    {{- $problem = "no such heading on this page" -}}
+  {{- end -}}
+{{- else if and $url.Path (not (or $url.Scheme $url.Host)) -}}
+  {{- $path := strings.TrimPrefix "./" $url.Path -}}
+  {{- with or (.PageInner.GetPage $path) (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $href = .RelPermalink -}}
+    {{- with $url.RawQuery }}{{ $href = print $href "?" . }}{{ end -}}
+    {{- with $url.Fragment }}{{ $href = print $href "#" . }}{{ end -}}
+  {{- else -}}
+    {{- /* Pages in another language, feeds, static files */ -}}
+    {{- $path = ((urls.Parse .PageInner.RelPermalink).ResolveReference $url).Path -}}
+    {{- $addresses := partialCached "addresses.html" site -}}
+    {{- if not (or (in $addresses $path) (in $addresses (print $path "/")) (fileExists (print "static" $path))) -}}
+      {{- $problem = "no such page or file" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- with $problem -}}
+  {{- partial "problem.html" (dict
+    "position" (partial "position.html" (dict "page" $.PageInner "text" $.Destination))
+    "message" (printf "%s: %s" $.Destination .)
+  ) -}}
+{{- end -}}

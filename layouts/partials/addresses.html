@@ -1,0 +1,8 @@
+{{- /* The address of every page of the site, feeds included */ -}}
+{{- $addresses := slice -}}
+{{- range hugo.Sites -}}
+  {{- range .Pages -}}
+    {{- range .OutputFormats }}{{ $addresses = $addresses | append .RelPermalink }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $addresses -}}

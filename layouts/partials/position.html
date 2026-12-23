@@ -1,0 +1,10 @@
+{{- /* Where a `page` first has a `text`, for what comes without a .Position */ -}}
+{{- $position := .page.Path -}}
+{{- with .page.File -}}
+  {{- $position = path.Join "content" .Path -}}
+  {{- $around := split (os.ReadFile $position) $.text -}}
+  {{- if gt (len $around) 1 -}}
+    {{- $position = printf "%s:%d" $position (len (split (index $around 0) "\n")) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $position -}}
