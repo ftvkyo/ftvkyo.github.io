@@ -46,10 +46,26 @@
     src: url("/fonts/ReiHandMono-Bold.otf") format("opentype");
 }
 
+// default.nix puts these files in place: a plain `hugo server` uses the installed font
+
+@font-face {
+    font-family: 'Maple Mono SL';
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/MapleMonoSL-Regular.woff2") format("woff2"), local("MapleMonoSL-NFMono-CN-Regular");
+}
+
+@font-face {
+    font-family: 'Maple Mono SL';
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/MapleMonoSL-Bold.woff2") format("woff2"), local("MapleMonoSL-NFMono-CN-Bold");
+}
+
 $font-heading: "ReiHand", "Montserrat", serif;
 
 $font-prose: "Montserrat", sans-serif;
 $font-prose-hand: "ReiHand", "Montserrat", sans-serif;
 
-$font-monospace: "JetBrains Mono", monospace;
-$font-monospace-hand: "ReiHandMono", "JetBrains Mono", monospace;
+$font-monospace: "Maple Mono SL", monospace;
+$font-monospace-hand: "ReiHandMono", "Maple Mono SL", monospace;
