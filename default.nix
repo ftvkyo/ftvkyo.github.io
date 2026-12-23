@@ -40,9 +40,10 @@ let
     };
   };
 
-  # Fletcher, for the diagrams in posts, and what it imports
+  # Fletcher and gribouille, for the diagrams and charts in posts, and what they import
   typstPackages = pkgs.linkFarm "ftvkyo-typst-packages" [
     (typstPackage "fletcher" "0.6.0" "sha256-W4+ZdlAuyoyzr87tNdPY5YRmPJ59q44ySnPd1XBU1yE=")
+    (typstPackage "gribouille" "0.11.0" "sha256-zetz7WbtrEFRRfEsqTohPKBIq3dmpp/H8IeOqR1drbI=")
     (typstPackage "cetz" "0.5.3" "sha256-cf4LM+22YtYsi78zoXKCbbwbUdWUhXti2gExEJQJf2Y=")
     (typstPackage "oxifmt" "1.0.0" "sha256-RtGKdyiX2kJbUjChPohSGNeYOKVlI2VM0k1uFaEqDC8=")
   ];
