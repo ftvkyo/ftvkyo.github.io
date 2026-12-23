@@ -1,4 +1,6 @@
-{{- $head := `#import "/flow.typ": *; #set page(width: auto, height: auto, margin: 8pt, fill: none)` -}}
+{{- /* Charts have a library of their own: loading it would add 0.1 s to every diagram */ -}}
+{{- $library := cond (eq .Type "chart") "chart" "flow" -}}
+{{- $head := printf `#import "/%s.typ": *; #set page(width: auto, height: auto, margin: 8pt, fill: none)` $library -}}
 {{- $document := printf "%s\n%s" $head .Inner -}}
 {{- $drawing := partial "typst.html" $document -}}
 

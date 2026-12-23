@@ -48,6 +48,37 @@ A mistake says what it is and where, and goes away once it is fixed:
 - `assets/diagram/theme.typ` has the colours and the type
 - Any other typst works in the block too
 
+### Charts
+
+A `chart` block is the same, but with [gribouille](https://m.canouil.dev/gribouille) for charts instead of `flow.typ`.
+
+````md
+```chart {alt="Hours spent per month: the garden takes over from the workshop in spring"}
+#let places = ("garden", "workshop")
+#let hours = (
+  (month: "Feb", garden: 1,  workshop: 9),
+  (month: "Mar", garden: 6,  workshop: 4),
+  (month: "Apr", garden: 11, workshop: 2),
+)
+#plot(
+  data: pivot-longer(hours, places, names-to: "place", values-to: "hours"),
+  mapping: aes(x: "month", y: "hours", fill: "place"),
+  layers: (geom-col(position: "stack", width: 0.6),),
+  scales: scales(
+    x: scale-discrete(limits: hours.map(row => row.month)),
+    fill: scale-discrete(limits: places),
+  ),
+  labels: labels(x: none, fill: none),
+)
+```
+````
+
+- Names are sorted by the alphabet, on an axis and for the colours, unless `limits` has them in order
+- Bars of one month cover each other without `position: "stack"`
+- Larger data goes to `assets/diagram/data/`: `data: csv("/data/walks.csv", row-type: dictionary)`, or `json`
+  - all in a CSV is text, so numbers need `aes(y: as-numeric("km"))`
+- `assets/diagram/chart.typ` has the style, and `breaks-months` for an axis with dates
+
 ## SVG optimization
 
 Using tool [`svgo`](https://github.com/svg/svgo).

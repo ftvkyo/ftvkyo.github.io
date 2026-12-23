@@ -1,9 +1,9 @@
 {{- /* A typst document as a dict: its `svg`, or else the `error` */ -}}
 {{- $result := dict "error" "Diagrams need diagrams.py running: see README.md" -}}
 {{- with site.Params.diagrams -}}
-  {{- /* Hugo asks again only when the request changes: the header is for changes to the library */ -}}
+  {{- /* Hugo asks again only when the request changes: the header is for changes to the library and the data */ -}}
   {{- $library := "" -}}
-  {{- range resources.Match "diagram/*.typ" }}{{ $library = print $library .Content }}{{ end -}}
+  {{- range resources.Match "diagram/**" }}{{ $library = print $library .Content }}{{ end -}}
   {{- $options := dict "method" "post" "body" $ "headers" (dict "X-Library" (sha256 $library)) -}}
   {{- with try (resources.GetRemote . $options) -}}
     {{- with .Err -}}
