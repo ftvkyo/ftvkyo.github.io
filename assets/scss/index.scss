@@ -159,25 +159,90 @@ header {
         .logo[aria-current="page"] {
             animation: 10s ease-in-out both infinite "float";
         }
+    }
 
-        // Make the font-switch button keep its dimensions on toggling
-        line-height: normal;
+    // Keep the header's dimensions on toggling the font
+    line-height: normal;
 
-        #font-switch {
-            padding: 0 0.5em;
+    #font-switch:not([hidden]) {
+        // Equal side columns center the toggle itself, not the whole row
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 0.75em;
+        margin-bottom: 1em;
 
-            font: inherit;
-            font-size: 1rem;
-            color: c.$purple;
+        // Wide enough to line up with the end of the nav instead
+        @media (min-width: 40rem) {
+            grid-template-columns: auto auto auto;
+            justify-content: end;
+        }
 
-            background: none;
-            border: 1px solid currentColor;
-            border-radius: 5px;
+        label {
             cursor: pointer;
+        }
 
-            &[aria-pressed="true"] {
-                color: c.$pink;
-            }
+        label[for="font-prose"] {
+            font-family: f.$font-prose;
+            text-align: end;
+        }
+
+        label[for="font-hand"] {
+            font-family: f.$font-heading;
+        }
+    }
+
+    .toggle {
+        $size: 1.5em;
+        $slider: 0.7 * $size;
+
+        position: relative;
+        display: flex;
+
+        box-sizing: content-box;
+        width: 2 * $size;
+        height: $size;
+
+        border: 2px solid c.$grey-30;
+        border-radius: calc($size / 2 + 2px);
+
+        input {
+            appearance: none;
+            font-size: inherit;
+            width: $size;
+            height: $size;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        &:has(:focus-visible) {
+            outline: 2px solid c.$grey-100;
+            outline-offset: 2px;
+        }
+
+        .slider {
+            position: absolute;
+            top: calc(($size - $slider) / 2);
+            left: calc(($size - $slider) / 2);
+
+            width: $slider;
+            height: $slider;
+            border-radius: 50%;
+
+            background-color: c.$purple;
+            pointer-events: none;
+
+            transition:
+                transform 100ms ease-in-out,
+                background-color 100ms ease-in-out;
+        }
+
+        #font-hand:checked ~ .slider {
+            transform: translateX($size);
+            background-color: c.$pink;
         }
     }
 }
