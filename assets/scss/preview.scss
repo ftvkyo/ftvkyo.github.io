@@ -1,0 +1,31 @@
+@use "color" as c;
+@use "font" as f;
+
+// Only in `hugo server`
+
+.problem {
+    margin: 1em 0;
+    padding: 1em;
+
+    border: 2px dashed c.$pink;
+    border-radius: 5px;
+    background-color: c.$grey-10;
+
+    strong,
+    code {
+        font-family: f.$font-monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    strong {
+        color: c.$pink;
+        text-shadow: none;
+    }
+
+    code {
+        padding: 0;
+        color: c.$grey-70;
+        background: none;
+    }
+}

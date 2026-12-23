@@ -1,0 +1,8 @@
+{{- /* A mistake in a page: shown in place by `hugo server`, while a build reports them all and fails */ -}}
+{{- $text := printf "%s: %s" .position .message -}}
+{{- if hugo.IsServer -}}
+  {{- warnf "%s" $text -}}
+  <div class="problem"><strong>{{ .message }}</strong><br><code>{{ .position }}</code></div>
+{{- else -}}
+  {{- errorf "%s" $text -}}
+{{- end -}}

@@ -21,6 +21,8 @@
   {{- /* Again with the lines of the post, which typst then has in its message */ -}}
   {{- $above := strings.Repeat (sub .Position.LineNumber 1) "\n" -}}
   {{- $drawing = partial "typst.html" (print $above $document) -}}
-  {{- $error := printf "%s\n%s" .Position (replace $drawing.error "<stdin>" (path.Base .Position.Filename)) -}}
-  {{- if hugo.IsServer }}<pre>{{ $error }}</pre>{{ else }}{{ errorf "%s" $error }}{{ end -}}
+  {{- $error := replace $drawing.error "<stdin>" (path.Base .Position.Filename) | strings.TrimSpace -}}
+  {{- /* The minifier would squeeze the indentation that points at the mistake */ -}}
+  {{- $error = replace $error "  " "\u00a0\u00a0" -}}
+  {{- partial "problem.html" (dict "position" .Position "message" $error) -}}
 {{- end -}}
