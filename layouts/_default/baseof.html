@@ -49,6 +49,7 @@
 
         {{- partial "header.html" . -}}
         <main>
+            {{- partial "unclosed.html" . }}
             {{- block "main" . }}{{- end }}
         </main>
         {{- partial "footer.html" . -}}

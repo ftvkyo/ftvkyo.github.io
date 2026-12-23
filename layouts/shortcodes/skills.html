@@ -1,3 +1,4 @@
+{{- if not (.Get 0) }}{{ partial "problem.html" (dict "position" .Position "message" "skills needs a list of skills") }}{{ end -}}
 <div class="info skills">
     <span>
         {{ partial "icon/skill.svg" . }}

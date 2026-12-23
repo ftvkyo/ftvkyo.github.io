@@ -1,0 +1,12 @@
+{{- /* Raw HTML that is never closed: browsers do not mind, and let it swallow the rest of the page */ -}}
+{{- range slice "aside" "blockquote" "details" "div" "figure" "ol" "pre" "section" "summary" "table" "ul" -}}
+  {{- $opened := len (findRE (printf `<%s[\s>]` .) $.Content) -}}
+  {{- $closed := len (findRE (printf `</%s>` .) $.Content) -}}
+  {{- $text := cond (gt $opened $closed) (print "<" .) (printf "</%s>" .) -}}
+  {{- if ne $opened $closed -}}
+    {{- partial "problem.html" (dict
+      "position" (partial "position.html" (dict "page" $ "text" $text))
+      "message" (printf "<%s>: %d opened, %d closed, the first is here" . $opened $closed)
+    ) -}}
+  {{- end -}}
+{{- end -}}

@@ -1,3 +1,4 @@
+{{- if not (.Get 1) }}{{ partial "problem.html" (dict "position" .Position "message" "geo needs a time and a place") }}{{ end -}}
 <div class="info geo">
     <span>
         {{ partial "icon/calendar.svg" . }}

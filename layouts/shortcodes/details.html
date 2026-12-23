@@ -1,3 +1,4 @@
+{{- if not (.Get 0) }}{{ partial "problem.html" (dict "position" .Position "message" "details needs a summary") }}{{ end -}}
 {{- if hugo.IsServer }}
 <details open>
 {{- else }}

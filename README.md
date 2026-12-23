@@ -13,7 +13,8 @@ nix-shell --run 'python3 diagrams.py hugo server -D'
 ```
 
 `diagrams.py` draws the diagrams in posts with [typst](https://typst.app) and [fletcher](https://typst.app/universe/package/fletcher).
-A mistake in one shows up in its place on the page, and fails `nix-build`.
+
+A mistake in a diagram, in maths, in a link inside the site or in raw HTML shows up on the page with its line, and fails `nix-build`.
 
 ````md
 ```diagram {alt="The laptop syncs with the server, which is backed up" caption="My network"}
