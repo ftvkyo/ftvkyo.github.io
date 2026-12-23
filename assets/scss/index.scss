@@ -366,6 +366,7 @@ figure {
     img[src$=".svg"] {
         background-color: c.$grey-10;
         padding: 1em 0.5em;
+        object-fit: scale-down;
     }
 }
 

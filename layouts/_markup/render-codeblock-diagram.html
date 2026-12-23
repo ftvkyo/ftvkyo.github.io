@@ -1,0 +1,26 @@
+{{- $head := `#import "/flow.typ": *; #set page(width: auto, height: auto, margin: 8pt, fill: none)` -}}
+{{- $document := printf "%s\n%s" $head .Inner -}}
+{{- $drawing := partial "typst.html" $document -}}
+
+{{- with $drawing.svg -}}
+  {{- $caption := $.Attributes.caption | markdownify -}}
+  {{- if not $.Attributes.alt }}{{ warnf "%s: a diagram without alt" $.Position }}{{ end -}}
+
+  {{- $image := resources.FromString (printf "img/diagram/%s.svg" (md5 .)) . -}}
+  {{- $size := index (findRESubmatch `width="([\d.]+)pt" height="([\d.]+)pt"` . 1) 0 -}}
+  <figure>
+    {{- /* The column's width, but never drawn larger than it is: 2em is the padding */ -}}
+    <img src="{{ $image.RelPermalink }}"
+      alt="{{ or $.Attributes.alt (plainify $caption) }}"
+      width="{{ math.Round (div (mul (float (index $size 1)) 4) 3) }}" height="{{ math.Round (div (mul (float (index $size 2)) 4) 3) }}"
+      style="max-height: calc({{ index $size 2 }}pt + 2em)"
+    >
+    {{- with $caption }}<figcaption><p>{{ . }}</p></figcaption>{{ end -}}
+  </figure>
+{{- else -}}
+  {{- /* Again with the lines of the post, which typst then has in its message */ -}}
+  {{- $above := strings.Repeat (sub .Position.LineNumber 1) "\n" -}}
+  {{- $drawing = partial "typst.html" (print $above $document) -}}
+  {{- $error := printf "%s\n%s" .Position (replace $drawing.error "<stdin>" (path.Base .Position.Filename)) -}}
+  {{- if hugo.IsServer }}<pre>{{ $error }}</pre>{{ else }}{{ errorf "%s" $error }}{{ end -}}
+{{- end -}}

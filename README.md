@@ -1,8 +1,43 @@
 # ftvkyo.github.io sources
 
 Sources of my website, hosted at [tangled.org/rei.gay/ftvkyo.me](https://tangled.org/rei.gay/ftvkyo.me) and mirrored to GitHub.
-`nix-build` builds it into `./result`, and `nix-shell --run 'hugo server -D'` shows it live, drafts included.
+`nix-build` builds it into `./result`.
 On every push to `main`, the spindle at spindle.rei.gay publishes it to the `gh-pages` branch, which GitHub Pages serves (`.tangled/workflows/`).
+
+## Writing
+
+This shows the site at `localhost:1313`, drafts included, and follows every change until Ctrl+C:
+
+```sh
+nix-shell --run 'python3 diagrams.py hugo server -D'
+```
+
+`diagrams.py` draws the diagrams in posts with [typst](https://typst.app) and [fletcher](https://typst.app/universe/package/fletcher).
+A mistake in one shows up in its place on the page, and fails `nix-build`.
+
+````md
+```diagram {alt="The laptop syncs with the server, which is backed up" caption="My network"}
+#flow(
+  (
+    ("laptop", "server"),
+    (none,     "backup"),
+  ),
+  (
+    laptop: (purple, "my laptop", "in a cafe"),
+    server: (pink, "a server", "always on"),
+    backup: (soft, "backups", "every night"),
+  ),
+  edge("laptop <-> server", "sync", hue: purple),
+  edge("server --> backup"),
+  group(pink, "at home", "server", "backup"),
+)
+```
+````
+
+- `alt` is for those who cannot see the diagram, and `caption` is optional
+- `assets/diagram/flow.typ` explains `flow`, `edge` and `group`
+- `assets/diagram/theme.typ` has the colours and the type
+- Any other typst works in the block too
 
 ## SVG optimization
 

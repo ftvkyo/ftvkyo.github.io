@@ -30,6 +30,22 @@ let
         --no-hinting --flavor=woff2 --output-file=$out/fonts/Montserrat-$style.woff2
     done
   '';
+
+  typstPackage = name: version: hash: {
+    name = "preview/${name}/${version}";
+    path = pkgs.fetchzip {
+      url = "https://packages.typst.org/preview/${name}-${version}.tar.gz";
+      inherit hash;
+      stripRoot = false;
+    };
+  };
+
+  # Fletcher, for the diagrams in posts, and what it imports
+  typstPackages = pkgs.linkFarm "ftvkyo-typst-packages" [
+    (typstPackage "fletcher" "0.6.0" "sha256-W4+ZdlAuyoyzr87tNdPY5YRmPJ59q44ySnPd1XBU1yE=")
+    (typstPackage "cetz" "0.5.3" "sha256-cf4LM+22YtYsi78zoXKCbbwbUdWUhXti2gExEJQJf2Y=")
+    (typstPackage "oxifmt" "1.0.0" "sha256-RtGKdyiX2kJbUjChPohSGNeYOKVlI2VM0k1uFaEqDC8=")
+  ];
 in
 pkgs.stdenvNoCC.mkDerivation {
   name = "ftvkyo-site";
@@ -37,12 +53,17 @@ pkgs.stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     pkgs.dart-sass
     pkgs.hugo
+    pkgs.python3
+    pkgs.typst
   ];
   # Hugo adds this directory to static/
   HUGO_STATICDIR1 = fonts;
+  TYPST_FONT_PATHS = "${pkgs.montserrat}/share/fonts/otf:${./static/fonts}";
+  TYPST_IGNORE_SYSTEM_FONTS = "true";
+  TYPST_PACKAGE_PATH = typstPackages;
   buildPhase = ''
     runHook preBuild
-    HUGO_CACHEDIR=$TMPDIR/hugo hugo --destination $out
+    python3 diagrams.py hugo --destination $out
     runHook postBuild
   '';
   dontInstall = true;
