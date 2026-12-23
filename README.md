@@ -13,6 +13,7 @@ nix-shell --run 'python3 diagrams.py hugo server -D'
 ```
 
 Changes appear in place, without a reload; with `--navigateToChanged`, the browser also goes to the page that changed.
+Alt+click on a paragraph opens it in Emacs, if its server runs.
 
 A mistake says what it is and where, and goes away once it is fixed:
 

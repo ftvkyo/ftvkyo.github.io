@@ -149,3 +149,19 @@ document.addEventListener("LiveReloadConnect", () => {
     clearInterval(polling);
     enqueue();
 });
+
+
+///////////
+// Emacs //
+///////////
+
+// Alt+click on a block opens the post there
+const { editor, file } = document.currentScript.dataset;
+document.addEventListener("click", async event => {
+    const block = event.target.closest("main :is(p, li, h1, h2, h3, h4, h5, h6, pre, td, summary, figcaption)");
+    if (!event.altKey || !block || !file) return;
+    event.preventDefault();
+    const body = JSON.stringify([file, block.textContent]);
+    const problem = await (await fetch(editor, { method: "POST", body })).text();
+    if (problem) warn(problem);
+});

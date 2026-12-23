@@ -8,8 +8,10 @@ localhost answers each typst document with an SVG, or with typst's errors.
 
 import argparse
 import html
+import json
 import os
 import re
+import secrets
 import signal
 import subprocess
 import sys
@@ -17,6 +19,7 @@ import tempfile
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 LIBRARY = Path(__file__).resolve().parent / "assets/diagram"
 
@@ -54,6 +57,38 @@ class Typst(Handler):
             self.answer(200, "image/svg+xml", typst.stdout)
         else:
             self.answer(200, "text/plain", typst.stderr)
+
+
+###########
+## Emacs ##
+###########
+
+class Editor(Handler):
+    """Opens a file of `content/` at the line that has the most words of a text.
+    Other web pages can ask too, but know no token and cannot change their Origin."""
+    token = secrets.token_urlsafe()
+
+    def do_POST(self):
+        name, text = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        content = Path("content").resolve()
+        file = (content / name).resolve()
+        host = urlsplit(self.headers["Origin"]).hostname
+        if self.path != f"/{self.token}" or host not in ("localhost", "127.0.0.1") \
+                or not file.is_relative_to(content) or not file.is_file():
+            return self.answer(403, "text/plain", b"")
+
+        words = set(re.findall(r"\w+", text))
+        found = [len(words.intersection(re.findall(r"\w+", line))) for line in file.open()]
+        line = found.index(max(found)) + 1
+        try:
+            emacs = subprocess.run(["emacsclient", "-n", f"+{line}", file], capture_output=True)
+            self.answer(200, "text/plain", emacs.stderr if emacs.returncode else b"")
+        except FileNotFoundError:
+            self.answer(200, "text/plain", b"There is no emacsclient")
+
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
+        super().end_headers()
 
 
 #################
@@ -159,6 +194,7 @@ with tempfile.TemporaryDirectory() as cache:
         "HUGO_CACHEDIR": cache,
         "HUGO_PARAMS_DIAGRAMS": url,
         "HUGO_SECURITY_HTTP_URLS": f"^{url}$",
+        "HUGO_PARAMS_EDITOR": f"http://127.0.0.1:{serve(0, Editor).server_port}/{Editor.token}",
     }
     if "server" in command:
         status = run_server(command, env, stopped)
