@@ -54,6 +54,7 @@ pkgs.stdenvNoCC.mkDerivation {
   nativeBuildInputs = [
     pkgs.dart-sass
     pkgs.hugo
+    pkgs.just
     pkgs.python3
     pkgs.typst
   ];
@@ -64,7 +65,7 @@ pkgs.stdenvNoCC.mkDerivation {
   TYPST_PACKAGE_PATH = typstPackages;
   buildPhase = ''
     runHook preBuild
-    python3 diagrams.py hugo --destination $out
+    just build --destination $out
     runHook postBuild
   '';
   dontInstall = true;

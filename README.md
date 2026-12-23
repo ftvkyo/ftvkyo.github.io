@@ -6,18 +6,19 @@ On every push to `main`, the spindle at spindle.rei.gay publishes it to the `gh-
 
 ## Writing
 
-This shows the site at `localhost:1313`, drafts included, and follows every change until Ctrl+C:
+`nix-shell` has the tools and the fonts, and in it:
 
-```sh
-nix-shell --run 'python3 diagrams.py hugo server -D'
-```
+- `just dev` shows the site at `localhost:1313`, drafts included, and follows every change until Ctrl+C
+- `just build` builds it into `public/`, faster than `nix-build` after the first time
 
-Changes appear in place, without a reload; with `--navigateToChanged`, the browser also goes to the page that changed.
+Both pass what follows on to Hugo.
+
+Changes appear in place, without a reload; with `just dev --navigateToChanged`, the browser also goes to the page that changed.
 Alt+click on a paragraph opens it in Emacs, if its server runs.
 
 A mistake says what it is and where, and goes away once it is fixed:
 
-- in a diagram, in an image, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails `nix-build`
+- in a diagram, in an image, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails a build
 - in front matter, a shortcode, a template or a style, it stops Hugo, and shows up above the last good page
 
 ### Diagrams
