@@ -2,22 +2,22 @@
 {{- $src := .Get "src" -}}
 {{- $caption := .Get "caption" | markdownify -}}
 {{- $alt := or (.Get "alt") (plainify $caption) -}}
+{{- $loading := cond (and (eq .Ordinal 0) (not .Parent)) "eager" "lazy" -}}
 
 {{- with partial "figure-resource.html" (dict "page" .Page "src" $src) -}}
-  {{- $image := . -}}
-  {{- $photo := in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
-  {{- if and $photo (gt .Width 1600) -}}
-    {{- /* The column is ~650px wide; 1600px leaves room for 2x screens */ -}}
-    {{- $image = .Resize "1600x webp q80" -}}
-  {{- end -}}
-
   {{- if not $alt }}{{ warnf "%s: no `alt` or `caption` for `%s`" $.Position $src }}{{ end -}}
   {{- /* A build reports this once per file instead, from the home page */ -}}
   {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
 
-  <figure{{ if $photo }} class="photo" style="--ratio: {{ div (float .Width) .Height }}"{{ end }}>
-    <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}"
-      {{- if $photo }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }} loading="lazy">
+  {{- $photo := false -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $photo = partial "photo.html" . }}{{ end -}}
+
+  <figure{{ with $photo }} class="photo" style="--ratio: {{ .ratio }}"{{ end }}>
+    {{- with $photo }}
+    <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ .sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+    {{- else }}
+    <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
+    {{- end }}
     {{- with $caption }}
     <figcaption><p>{{ . }}</p></figcaption>
     {{- end }}

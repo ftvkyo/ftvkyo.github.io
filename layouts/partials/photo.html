@@ -1,0 +1,14 @@
+{{- /* Files of a photo for screens of density 1 and 2, and how wide `figure.photo` shows it */ -}}
+{{- $ratio := div (float .Width) .Height -}}
+{{- $wide := math.Ceil (mul 16 (math.Min 48 (mul 31 (math.Sqrt $ratio)))) -}}
+{{- $sizes := printf "min(100vw - 2rem, %grem, %.1fvh)" (div $wide 16) (mul 70 $ratio) -}}
+
+{{- $image := . -}}
+{{- $srcset := slice -}}
+{{- range $density := slice 1 2 -}}
+  {{- $width := int (math.Min $.Width (mul $wide $density)) -}}
+  {{- $image = $.Resize (printf "%dx webp q80" $width) -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $image.RelPermalink $width) -}}
+{{- end -}}
+
+{{- return dict "ratio" $ratio "image" $image "srcset" (delimit (uniq $srcset) ", ") "sizes" $sizes -}}
