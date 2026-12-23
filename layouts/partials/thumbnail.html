@@ -16,4 +16,8 @@
     {{- $image = .Fill "256x256 Smart webp q75" -}}
   {{- end -}}
   <img class="thumbnail" src="{{ $image.RelPermalink }}" alt="" width="128" height="128" loading="lazy">
+{{- else -}}
+  {{- with .Params.thumbnail -}}
+    {{- partial "problem.html" (dict "position" $.File.Path "message" (printf "no image `%s` for the thumbnail" .)) -}}
+  {{- end -}}
 {{- end -}}

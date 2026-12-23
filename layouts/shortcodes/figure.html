@@ -1,46 +1,27 @@
-<!-- Original from: https://github.com/gohugoio/hugo/blob/a32c889a7b1b6cb7b9a80b4fbab342d9b660a988/tpl/tplimpl/embedded/templates/shortcodes/figure.html -->
+{{- /* An image: `src`, and `alt` or a `caption` in markdown to say what it shows */ -}}
+{{- $src := .Get "src" -}}
+{{- $caption := .Get "caption" | markdownify -}}
+{{- $alt := or (.Get "alt") (plainify $caption) -}}
 
-<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
-  {{- if .Get "link" -}}
-    <a href="{{ .Get "link" }}"{{ with .Get "target" }} target="{{ . }}"{{ end }}{{ with .Get "rel" }} rel="{{ . }}"{{ end }}>
+{{- with partial "figure-resource.html" (dict "page" .Page "src" $src) -}}
+  {{- $image := . -}}
+  {{- $photo := in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+  {{- if and $photo (gt .Width 1600) -}}
+    {{- /* The column is ~650px wide; 1600px leaves room for 2x screens */ -}}
+    {{- $image = .Resize "1600x webp q80" -}}
   {{- end -}}
 
-  {{- $src := .Get "src" -}}
-  {{- $width := .Get "width" -}}
-  {{- $height := .Get "height" -}}
-  {{- with partial "figure-resource.html" (dict "page" .Page "src" $src) -}}
-    {{- $image := . -}}
-    {{- /* A build reports this once per file instead, from the home page */ -}}
-    {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
-    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
-      {{- /* The column is ~650px wide; 1600px leaves room for 2x screens */ -}}
-      {{- if gt .Width 1600 }}{{ $image = .Resize "1600x webp q80" }}{{ end -}}
-      {{- $width = or $width $image.Width -}}
-      {{- $height = or $height $image.Height -}}
-    {{- end -}}
-    {{- $src = $image.RelPermalink -}}
-  {{- end -}}
+  {{- if not $alt }}{{ warnf "%s: no `alt` or `caption` for `%s`" $.Position $src }}{{ end -}}
+  {{- /* A build reports this once per file instead, from the home page */ -}}
+  {{- if hugo.IsServer }}{{ partial "check-location.html" (dict "photo" . "file" $src "position" $.Position) }}{{ end -}}
 
-  <img src="{{ $src }}"
-    alt="{{ with .Get "alt" }}{{ . }}{{ else }}{{ .Get "caption" | markdownify | plainify }}{{ end }}"
-    {{- with $width }} width="{{ . }}"{{ end -}}
-    {{- with $height }} height="{{ . }}"{{ end }}
-    loading="{{ or (.Get "loading") "lazy" }}"
-  ><!-- Closing img tag -->
-  {{- if .Get "link" }}</a>{{ end -}}
-  {{- if or (or (.Get "title") (.Get "caption")) (.Get "attr") -}}
-    <figcaption>
-      {{ with (.Get "title") -}}
-        <h4>{{ . }}</h4>
-      {{- end -}}
-      {{- if or (.Get "caption") (.Get "attr") -}}<p>
-        {{- .Get "caption" | markdownify -}}
-        {{- with .Get "attrlink" }}
-          <a href="{{ . }}">
-        {{- end -}}
-        {{- .Get "attr" | markdownify -}}
-        {{- if .Get "attrlink" }}</a>{{ end }}</p>
-      {{- end }}
-    </figcaption>
-  {{- end }}
-</figure>
+  <figure>
+    <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}"
+      {{- if $photo }} width="{{ $image.Width }}" height="{{ $image.Height }}"{{ end }} loading="lazy">
+    {{- with $caption }}
+    <figcaption><p>{{ . }}</p></figcaption>
+    {{- end }}
+  </figure>
+{{- else -}}
+  {{- partial "problem.html" (dict "position" .Position "message" (printf "no image `%s`" $src)) -}}
+{{- end -}}
