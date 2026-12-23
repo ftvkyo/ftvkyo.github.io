@@ -46,7 +46,7 @@
     src: url("/fonts/ReiHandMono-Bold.otf") format("opentype");
 }
 
-// default.nix puts these files in place: a plain `hugo server` uses the installed font
+// default.nix has these files: outside of `nix-shell`, Hugo leaves it to the installed fonts
 
 @font-face {
     font-family: 'Maple Mono SL';
@@ -60,6 +60,28 @@
     font-weight: 700;
     font-display: swap;
     src: url("/fonts/MapleMonoSL-Bold.woff2") format("woff2"), local("MapleMonoSL-NFMono-CN-Bold");
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/Montserrat-Regular.woff2") format("woff2"), local("Montserrat-Regular");
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    font-weight: 700;
+    font-display: swap;
+    src: url("/fonts/Montserrat-Bold.woff2") format("woff2"), local("Montserrat-Bold");
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/Montserrat-Italic.woff2") format("woff2"), local("Montserrat-Italic");
 }
 
 $font-heading: "ReiHand", "Montserrat", serif;
