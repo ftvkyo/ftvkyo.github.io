@@ -11,21 +11,32 @@
     border-radius: 5px;
     background-color: c.$grey-10;
 
-    strong,
-    code {
+    > strong,
+    > code {
         font-family: f.$font-monospace;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
     }
 
-    strong {
+    > strong {
         color: c.$pink;
         text-shadow: none;
     }
 
-    code {
+    > code {
         padding: 0;
         color: c.$grey-70;
         background: none;
+    }
+}
+
+.changed {
+    animation: changed 1.5s ease-out;
+}
+
+@keyframes changed {
+    from {
+        background-color: c.$grey-30;
+        box-shadow: 0 0 0 0.5em c.$grey-30;
     }
 }

@@ -31,6 +31,7 @@
         {{ if hugo.IsServer }}
             {{ $preview := resources.Get "scss/preview.scss" | css.Sass $scssOptions }}
             <link rel="stylesheet" type="text/css" href="{{ $preview.RelPermalink }}">
+            <script src="{{ (resources.Get "js/preview.js").RelPermalink }}"></script>
         {{ end }}
 
         {{ $title := print .Site.Title " | " .Title }}
