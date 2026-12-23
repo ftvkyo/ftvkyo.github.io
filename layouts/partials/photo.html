@@ -1,4 +1,4 @@
-{{- /* Files of a photo for screens of density 1 and 2, and how wide `figure.photo` shows it */ -}}
+{{- /* Files of a photo: `image` and `srcset` in the page, for screens of density 1 and 2, and `large` for the viewer */ -}}
 {{- $ratio := div (float .Width) .Height -}}
 {{- $wide := math.Ceil (mul 16 (math.Min 48 (mul 31 (math.Sqrt $ratio)))) -}}
 {{- $sizes := printf "min(100vw - 2rem, %grem, %.1fvh)" (div $wide 16) (mul 70 $ratio) -}}
@@ -11,4 +11,12 @@
   {{- $srcset = $srcset | append (printf "%s %dw" $image.RelPermalink $width) -}}
 {{- end -}}
 
-{{- return dict "ratio" $ratio "image" $image "srcset" (delimit (uniq $srcset) ", ") "sizes" $sizes -}}
+{{- /* 2560px fills most screens; a smaller WebP can stay as it is */ -}}
+{{- $large := . -}}
+{{- if or (gt .Width 2560) (gt .Height 2560) -}}
+  {{- $large = .Fit "2560x2560 webp q80" -}}
+{{- else if ne .MediaType.SubType "webp" -}}
+  {{- $large = .Process "webp q80" -}}
+{{- end -}}
+
+{{- return dict "ratio" $ratio "image" $image "large" $large "srcset" (delimit (uniq $srcset) ", ") "sizes" $sizes -}}

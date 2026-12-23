@@ -349,6 +349,7 @@ figure {
     width: 100%;
 
     figcaption {
+        margin-top: 0.5em;
         font-size: s.$text-small;
         font-style: italic;
     }
@@ -374,6 +375,78 @@ figure {
 figure.photo {
     width: min(100%, s.$photo-side * sqrt(var(--ratio)), 70vh * var(--ratio));
     margin-inline: auto;
+}
+
+.view,
+.viewer button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.view {
+    border-radius: 5px;
+
+    img {
+        display: block;
+    }
+
+    // Without popovers the button does nothing
+    @supports selector(:popover-open) {
+        cursor: zoom-in;
+    }
+}
+
+.viewer {
+    // Browsers without popovers and prints never show it
+    display: none;
+
+    @media screen {
+        &:popover-open {
+            display: block;
+        }
+    }
+
+    // The button fills the window, so that a click anywhere closes it
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: none;
+
+    &::backdrop {
+        background: rgb(0 0 0 / 85%);
+    }
+
+    button {
+        height: 100%;
+        cursor: zoom-out;
+    }
+
+    img {
+        display: block;
+        width: auto;
+        max-width: 96%;
+        max-height: 96vh;
+        margin: auto;
+    }
+
+    // SVGs have no size of their own to keep
+    img[src$=".svg"] {
+        width: 96%;
+        height: 96vh;
+        object-fit: contain;
+    }
+}
+
+// The page stays where it is behind the viewer
+html:has(.viewer:popover-open) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
 }
 
 input {

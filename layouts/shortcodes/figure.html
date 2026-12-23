@@ -12,15 +12,27 @@
   {{- $photo := false -}}
   {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $photo = partial "photo.html" . }}{{ end -}}
 
+  {{- $large := or (and $photo $photo.large) . -}}
+  {{- $.Page.Store.Add "figures" 1 -}}
+  {{- $id := printf "view-%d" ($.Page.Store.Get "figures") -}}
+
   <figure{{ with $photo }} class="photo" style="--ratio: {{ .ratio }}"{{ end }}>
-    {{- with $photo }}
-    <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ .sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
-    {{- else }}
-    <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
-    {{- end }}
+    <button class="view" type="button" popovertarget="{{ $id }}" title="View larger">
+      {{- with $photo }}
+      <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ .sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
+      {{- else }}
+      <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}">
+      {{- end }}
+    </button>
     {{- with $caption }}
     <figcaption><p>{{ . }}</p></figcaption>
-    {{- end }}
+    {{- end -}}
+    {{- /* `lazy` keeps the browser from downloading it before it is opened */}}
+    <div class="viewer" id="{{ $id }}" popover role="dialog" aria-label="{{ or $alt "Image" }}">
+      <button type="button" popovertarget="{{ $id }}" aria-label="Close" autofocus>
+        <img src="{{ $large.RelPermalink }}" alt="" loading="lazy">
+      </button>
+    </div>
   </figure>
 {{- else -}}
   {{- partial "problem.html" (dict "position" .Position "message" (printf "no image `%s`" $src)) -}}

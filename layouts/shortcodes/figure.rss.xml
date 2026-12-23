@@ -1,0 +1,13 @@
+{{- /* The figure for feed readers, which know no popovers */ -}}
+{{- $caption := .Get "caption" | markdownify -}}
+
+{{- with partial "figure-resource.html" (dict "page" .Page "src" (.Get "src")) -}}
+  {{- $image := . -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $image = (partial "photo.html" .).image }}{{ end -}}
+  <figure>
+    <img src="{{ $image.RelPermalink }}" alt="{{ or ($.Get "alt") (plainify $caption) }}">
+    {{- with $caption }}
+    <figcaption><p>{{ . }}</p></figcaption>
+    {{- end }}
+  </figure>
+{{- end -}}
