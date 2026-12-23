@@ -136,3 +136,26 @@ Remove the location from a photo; its pixels and orientation stay as they are:
 ```sh
 exiftool "-gps*=" -overwrite_original FILE
 ```
+
+If such a photo is already pushed, it also has to leave the history.
+This rewrites all commits since the photo, and keeps their authors, dates and messages:
+
+```sh
+nix-shell -p exiftool git-filter-repo
+origin=$(git remote get-url origin)
+git clone "$origin" ../ftvkyo.me-clean
+cd ../ftvkyo.me-clean
+git filter-repo --blob-callback '
+  import subprocess
+  if blob.data[:3] == b"\xff\xd8\xff" or blob.data[1:4] == b"PNG" or blob.data[8:12] == b"WEBP":
+    clean = subprocess.run(
+      ["exiftool", "-q", "-if", "$gpslatitude or $gpslongitude", "-gps*=", "-o", "-", "-"],
+      input=blob.data, capture_output=True,
+    ).stdout
+    blob.data = clean or blob.data
+'
+git push --force --all "$origin"
+```
+
+Then `git fetch` and `git reset --hard origin/main` in every other clone: a push from an old one brings the photo back.
+GitHub still shows the old commits to those who know their hashes, until its support removes them.
