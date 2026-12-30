@@ -1141,6 +1141,40 @@ ul.cards {
             min-width: 0;
         }
 
+        &:has(.tabs) {
+            position: relative;
+            margin-top: 1.5rem;
+        }
+
+        // Languages of a post, on the edge of its card
+        .tabs {
+            position: absolute;
+            right: 1rem;
+            bottom: 100%;
+            gap: 0.25rem;
+
+            font-family: f.$font-prose;
+            font-size: s.$text-small;
+            line-height: 1.5rem;
+
+            a {
+                padding: 0 0.75em;
+                border: 1px solid c.$grey-20;
+                border-bottom: none;
+                border-radius: 5px 5px 0 0;
+                text-decoration: none;
+
+                &:hover {
+                    background-color: c.$grey-10;
+                }
+
+                &[aria-current] {
+                    @include c.link(c.$pink, c.$pink, c.$pink, c.$pink);
+                    background-color: c.$grey-20;
+                }
+            }
+        }
+
         .title {
             display: block;
             margin: 0.5em 0;

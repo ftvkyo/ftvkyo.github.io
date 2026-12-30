@@ -1,4 +1,19 @@
+{{ $page := . }}
 <li>
+    {{ if .IsTranslated }}
+        <nav class="tabs only-screen" aria-label="Language, язык, toki">
+            {{ range .AllTranslations }}
+                <a
+                    {{ if eq . $page }}
+                        aria-current="true"
+                    {{ end }}
+                    href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}"
+                >
+                    {{- .Language.Label -}}
+                </a>
+            {{ end }}
+        </nav>
+    {{ end }}
     <div>
         <a class="title" href="{{ .RelPermalink }}">
             {{ partial "ruby.html" .Title }}
