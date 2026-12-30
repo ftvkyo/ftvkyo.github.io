@@ -1,0 +1,15 @@
+home = "Home"
+projects = "Projects"
+posts = "Posts"
+about = "About"
+
+readability = "readability"
+authenticity = "authenticity"
+
+contents = "Table of Contents"
+draft = "Draft"
+posts-with-tag = "Posts with this tag:"
+
+[minutes]
+one = "{{ .Count }} minute"
+other = "{{ .Count }} minutes"

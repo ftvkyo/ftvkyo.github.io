@@ -1,16 +1,21 @@
-<header class="only-screen" lang="en-GB">
+<header class="only-screen">
     <nav>
         {{ range .Site.Menus.main }}
+            {{/* Leads to the page in this language, or to the English one */}}
+            {{ $href := .URL }}
+            {{ with site.GetPage .URL }}
+                {{ if .File }}{{ $href = .RelPermalink }}{{ end }}
+            {{ end }}
             <a
-                {{ if (eq .URL $.RelPermalink) }}
+                {{ if (eq $href $.RelPermalink) }}
                     aria-current="page"
                 {{ end }}
                 {{ if (eq .URL "/") }}
                     class="logo"
                 {{ end }}
-                href="{{ .URL }}"
+                href="{{ $href }}"
             >
-                {{ .Name | safeHTML }}
+                {{ partial "ruby.html" (T .Identifier) }}
             </a>
         {{ end }}
     </nav>
@@ -18,23 +23,23 @@
     {{/* The side with a value is the one to remember, as an attribute of <html>; the other is the default */}}
     {{ if eq site.Language.Lang "tok" }}
         <div id="switch" role="radiogroup" aria-label="Latin letters above the glyphs" hidden>
-            <label for="switch-left" lang="tok">sitelen pona</label>
+            <label for="switch-left">sitelen pona</label>
             <div class="toggle">
                 <input type="radio" name="ruby" value="off" id="switch-left" autocomplete="off">
                 <input type="radio" name="ruby" value="" id="switch-right" autocomplete="off" checked>
                 <div class="slider"></div>
             </div>
-            <label for="switch-right" lang="tok">{{ partial "ruby.html" "toki pona" }}</label>
+            <label for="switch-right">{{ partial "ruby.html" "toki pona" }}</label>
         </div>
     {{ else }}
         <div id="switch" role="radiogroup" aria-label="Font" hidden>
-            <label for="switch-left" class="prose">readability</label>
+            <label for="switch-left" class="prose">{{ T "readability" }}</label>
             <div class="toggle">
                 <input type="radio" name="font" value="" id="switch-left" autocomplete="off" checked>
                 <input type="radio" name="font" value="hand" id="switch-right" autocomplete="off">
                 <div class="slider"></div>
             </div>
-            <label for="switch-right" class="hand">authenticity</label>
+            <label for="switch-right" class="hand">{{ T "authenticity" }}</label>
         </div>
     {{ end }}
 

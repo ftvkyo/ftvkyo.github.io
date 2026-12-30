@@ -1,7 +1,7 @@
 {{ define "main" }}
     {{ $fontSizeMax := index $.Site.Params.tagcloud "max" }}
 
-    <h1>{{ .Title }}</h1>
+    <h1>{{ partial "ruby.html" .Title }}</h1>
     {{ .Content }}
     <ul class="tagcloud">
         {{ range .Data.Terms.Alphabetical }}

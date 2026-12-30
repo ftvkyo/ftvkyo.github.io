@@ -5,7 +5,7 @@
 
     {{ if .Params.toc }}
         <details id="TableOfContentsDetails">
-            <summary lang="en-GB">Table of Contents</summary>
+            <summary>{{ partial "ruby.html" (T "contents") }}</summary>
 
             {{ partial "ruby.html" .Page.TableOfContents }}
         </details>

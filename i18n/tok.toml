@@ -1,0 +1,11 @@
+home = "open"
+projects = "pali"
+posts = "lipu"
+about = "mi"
+
+contents = "insa lipu"
+draft = "pini ala"
+posts-with-tag = "lipu pi(nimi ni):"
+
+[minutes]
+other = "tenpo lili {{ .Count }}"

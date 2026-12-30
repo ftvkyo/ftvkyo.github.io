@@ -24,6 +24,8 @@ A mistake says what it is and where, and goes away once it is fixed:
 ### Languages
 
 `post.md` is in English, `post.ru.md` in Russian, and `post.tok.md` in toki pona.
+Posts link to their translations, and the menu leads to the English page where there is no other.
+What the site itself says is in `i18n/`, and the format of dates in `config.toml`.
 
 Toki pona is written in Latin letters, and Rei Hand Pona draws them as sitelen pona:
 

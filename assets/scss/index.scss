@@ -33,8 +33,10 @@ html[data-font="hand"] {
 
     font-family: f.$font-pona;
     line-height: normal;
+    // Below the glyphs, which reach under the baseline
+    text-underline-offset: 25%;
 
-    // What the templates say is in English
+    // Tags, links to translations, and <span lang> in posts
     [lang]:not([lang="tok"]) {
         --font-heading: #{f.$font-heading};
 
@@ -168,7 +170,7 @@ h6 {
 header {
     nav {
         font-size: s.$text-nav;
-        font-family: f.$font-heading;
+        font-family: var(--font-heading);
 
         display: flex;
         flex-wrap: wrap;

@@ -13,13 +13,19 @@ weight = 0
 
 [languages.ru]
 locale = "ru"
-label = "Russian"
+label = "Русский"
 weight = 1
+
+[languages.ru.params]
+dateFormat = "2 January 2006"
 
 [languages.tok]
 locale = "tok"
-label = "Toki Pona"
+label = "toki pona"
 weight = 2
+
+[languages.tok.params]
+dateFormat = "tenpo sike 2006 mun 1 suno 2"
 
 
 [minify]
@@ -76,22 +82,22 @@ tag = "tags"
 [menu]
 
 [[menu.main]]
-name = "Home"
+identifier = "home"
 url = "/"
 weight = 10
 
 [[menu.main]]
-name = "Projects"
+identifier = "projects"
 url = "/project/"
 weight = 20
 
 [[menu.main]]
-name = "Posts"
+identifier = "posts"
 url = "/post/"
 weight = 30
 
 [[menu.main]]
-name = "About"
+identifier = "about"
 url = "/about/"
 weight = 40
 

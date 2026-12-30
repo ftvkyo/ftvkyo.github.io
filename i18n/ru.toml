@@ -1,0 +1,17 @@
+home = "Главная"
+projects = "Проекты"
+posts = "Посты"
+about = "Обо мне"
+
+readability = "читаемость"
+authenticity = "подлинность"
+
+contents = "Содержание"
+draft = "Черновик"
+posts-with-tag = "Посты с этой меткой:"
+
+[minutes]
+one = "{{ .Count }} минута"
+few = "{{ .Count }} минуты"
+many = "{{ .Count }} минут"
+other = "{{ .Count }} минуты"

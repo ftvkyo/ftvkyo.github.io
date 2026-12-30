@@ -1,1 +1,1 @@
-{{ .ReadingTime }} minute{{ if (ne .ReadingTime 1) }}s{{ end }}
+{{ partial "ruby.html" (T "minutes" .ReadingTime) }}

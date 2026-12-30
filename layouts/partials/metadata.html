@@ -10,35 +10,42 @@
         {{ end }}
 
         {{ if (or .Params.draft $readingTime .Date .Params.tags) }}
-            <div class="fields" lang="en-GB">
+            <div class="fields">
                 {{ if .Params.draft }}
                     <div class="draft">
                         {{ partial "icon/draft.svg" . }}
-                        Draft
+                        {{ partial "ruby.html" (T "draft") }}
                     </div>
                 {{ end }}
 
                 {{ if $readingTime }}
                     <div>
                         {{ partial "icon/clock.svg" . }}
-                        {{ partial "reading-time" . }}
+                        <span>{{ partial "reading-time" . }}</span>
                     </div>
                 {{ end }}
 
                 {{ if .Date }}
                     {{ $dateSystem := .Date.Format "2006-01-02" }}
-                    {{ $dateReadable := .Date.Format .Site.Params.dateFormat }}
+                    {{ $dateReadable := time.Format .Site.Params.dateFormat .Date }}
                     <div>
                         {{ partial "icon/calendar.svg" . }}
                         <time datetime="{{ $dateSystem }}">
-                            {{ $dateReadable }}
+                            {{ partial "ruby.html" $dateReadable }}
                         </time>
                     </div>
                 {{ end }}
 
+                {{ range .Translations }}
+                    <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">
+                        {{ partial "icon/language.svg" . }}
+                        {{ .Language.Label }}
+                    </a>
+                {{ end }}
+
                 {{ range .Params.tags }}
                     {{ $href := print (relLangURL "tags/") (urlize .) }}
-                    <a href="{{ $href }}">
+                    <a href="{{ $href }}" lang="en-GB">
                         {{ partial "icon/tag.svg" . }}
                         {{ . }}
                     </a>
