@@ -496,21 +496,24 @@ For completeness, cases when the query point is collinear with the segments are 
 
 #### One of the segments is collinear with the query point
 
+{{< row >}}
 {{< figure src=`segments-collinear-pointing.svg` caption=`**Fig. 6.3, 6.4.**` >}}
-
 {{< figure src=`segments-collinear-touching.svg` caption=`**Fig. 6.5, 6.6.**` >}}
+{{< /row >}}
 
 {{< figure src=`segments-collinear.svg` caption=`**Fig. 6.7, 6.8.**` >}}
 
 #### None of the segments are collinear with the query point
 
+{{< row >}}
 {{< figure src=`segments-pointing.svg` caption=`**Fig. 6.9, 6.10.**` >}}
-
 {{< figure src=`segments-touching.svg` caption=`**Fig. 6.11, 6.12.**` >}}
+{{< /row >}}
 
+{{< row >}}
 {{< figure src=`segments-touching-equal.svg` caption=`**Fig. 6.13, 6.14. 6.15.**` >}}
-
 {{< figure src=`segments-1.svg` caption=`**Fig. 6.16, 6.17.**` >}}
+{{< /row >}}
 
 {{< figure src=`segments-2.svg` caption=`**Fig. 6.18, 6.19.**` >}}
 

@@ -203,10 +203,10 @@ Key (ha!) takeaways:
 
 I purchased Kailh Choc V1 Pink switches along with keycaps for them.
 
+{{< row >}}
 {{< figure src=`keyswitches.jpg` caption=`Kailh Choc V1 switches next to Cherry MX style switches` >}}
-
 {{< figure src=`keycaps.jpg` caption=`Kailh Choc V1 keycaps` >}}
-
+{{< /row >}}
 
 #### Choice of front plate material
 

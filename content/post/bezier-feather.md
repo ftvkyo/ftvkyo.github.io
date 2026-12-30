@@ -20,9 +20,10 @@ Then I present the concept of Bézier curves.
 I provide a bunch of illustrations to make it more intuitive and fun.
 After we are familiar with both the tools and the curves, I wrap up by showing how it works in practice.
 
+{{< row >}}
 {{< figure src=`openscad-new-assembly.webp` caption=`The resulting model to be 3D-printed` >}}
-
 {{< figure src=`feather.webp` caption=`The result of 3D-printing said model` >}}
+{{< /row >}}
 
 The post contains some maths, but understanding them should not be necessary for enjoying the content.
 
@@ -210,18 +211,29 @@ Now, if we calculate $lerp(\vec{A}, \vec{B}, t)$ for all $t \in [0, 1]$ for some
 
 ### Quadratic Bézier curves
 
+{{< row >}}
 {{< figure src=`bezier-quadratic-1.svg` caption=`` >}}
 {{< figure src=`bezier-quadratic-2.svg` caption=`` >}}
+{{< /row >}}
+
+{{< row >}}
 {{< figure src=`bezier-quadratic-3.svg` caption=`` >}}
 {{< figure src=`bezier-quadratic-4.svg` caption=`` >}}
+{{< /row >}}
 
 
 ### Cubic Bézier curves
 
+{{< row >}}
 {{< figure src=`bezier-cubic-1.svg` caption=`` >}}
 {{< figure src=`bezier-cubic-2.svg` caption=`` >}}
+{{< /row >}}
+
+{{< row >}}
 {{< figure src=`bezier-cubic-3.svg` caption=`` >}}
 {{< figure src=`bezier-cubic-4.svg` caption=`` >}}
+{{< /row >}}
+
 {{< figure src=`bezier-cubic-5.svg` caption=`` >}}
 
 
@@ -233,24 +245,36 @@ Now, if we calculate $lerp(\vec{A}, \vec{B}, t)$ for all $t \in [0, 1]$ for some
 
 ### Stroke expansion
 
+{{< row >}}
 {{< figure src=`stroke-expansion-1.svg` caption=`` >}}
 {{< figure src=`stroke-expansion-2.svg` caption=`` >}}
+{{< /row >}}
+
+{{< row >}}
 {{< figure src=`stroke-expansion-3.svg` caption=`` >}}
 {{< figure src=`stroke-expansion-4.svg` caption=`` >}}
+{{< /row >}}
 
 
 ## Putting it all together
 
 {{< figure src=`openscad-curves.webp` caption=`` >}}
 
+{{< row >}}
 {{< figure src=`openscad-original-stem.webp` caption=`` >}}
 {{< figure src=`openscad-original-barbs.webp` caption=`` >}}
 {{< figure src=`openscad-original-assembly.webp` caption=`` >}}
+{{< /row >}}
 
+{{< row >}}
 {{< figure src=`openscad-new-stem.webp` caption=`` >}}
 {{< figure src=`openscad-new-barbs.webp` caption=`` >}}
+{{< /row >}}
+
+{{< row >}}
 {{< figure src=`openscad-new-barbs-control.webp` caption=`` >}}
 {{< figure src=`openscad-new-assembly.webp` caption=`` >}}
+{{< /row >}}
 
 
 ## Results
