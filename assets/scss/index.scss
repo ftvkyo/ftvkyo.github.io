@@ -1137,19 +1137,40 @@ ul.cards {
     flex-direction: column;
     gap: 1.5em;
 
+    // Under a title that only prints see
+    .only-print + & {
+        margin-top: 0;
+    }
+
     > li {
-        padding: 0 1em;
+        padding: 1rem;
         border: 1px solid c.$grey-20;
         border-radius: 5px;
         box-shadow: 5px 5px 10px black;
 
         display: flex;
-        align-items: center;
-        gap: 1em;
+        align-items: start;
+        gap: 1.25rem;
 
+        // Next to a picture taller than the text, the metadata goes to its bottom
         > div {
             flex: 1;
             min-width: 0;
+            align-self: stretch;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .description,
+        .fields {
+            margin: 0.75rem 0 0;
+        }
+
+        // The line is taller than its letters: this leaves as much under them as over the title
+        .fields {
+            margin-bottom: -0.5rem;
         }
 
         &:has(.tabs) {
@@ -1191,22 +1212,23 @@ ul.cards {
 
         .title {
             display: block;
-            margin: 0.5em 0;
 
             font-size: s.$text-title;
+            line-height: s.$line-heading;
+            text-wrap: balance;
             font-family: var(--font-heading);
             text-decoration: none;
 
             html[lang="tok"] & {
                 font-size: s.$text-title-tok;
+                line-height: normal;
             }
         }
 
         .thumbnail {
             flex: none;
-            width: 6em;
-            height: 6em;
-            margin: 1em 0;
+            width: 6rem;
+            height: 6rem;
 
             object-fit: cover;
             border-radius: 5px;
