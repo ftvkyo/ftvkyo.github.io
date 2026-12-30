@@ -212,8 +212,16 @@ header {
     align-items: center;
 
     .menu {
+        $baseline: 4.5rem;
+        $baseline-narrow: 4.2rem;
+        $rise-tok: $underline-tok - $underline;
+
         grid-column: 1 / -1;
         height: 7.5rem;
+
+        @media (max-width: 40rem) {
+            height: 6.25rem;
+        }
 
         font-size: s.$text-nav;
         font-family: var(--font-heading);
@@ -240,8 +248,12 @@ header {
         // Its bottom is the baseline of the links, whatever their height
         &::before {
             content: "";
-            height: 4.5rem;
+            height: $baseline;
             margin-right: -0.5em;
+
+            @media (max-width: 40rem) {
+                height: $baseline-narrow;
+            }
         }
 
         // The glyphs are higher by as much as their underline is lower, which puts it on the same line
@@ -249,7 +261,11 @@ header {
             text-underline-offset: $underline-tok;
 
             &::before {
-                height: 4.5rem - ($underline-tok - $underline);
+                height: $baseline - $rise-tok;
+
+                @media (max-width: 40rem) {
+                    height: $baseline-narrow - $rise-tok;
+                }
             }
         }
 
@@ -290,6 +306,11 @@ header {
         height: 3.5rem;
         margin-bottom: 1em;
         grid-column: 1 / -1;
+
+        @media (max-width: 40rem) {
+            height: 3.25rem;
+            margin-bottom: 0.5rem;
+        }
 
         // Wide enough to line up with the logo instead
         @media (min-width: 40rem) {
