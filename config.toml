@@ -101,21 +101,6 @@ identifier = "about"
 url = "/about/"
 weight = 40
 
-[[menu.contacts]]
-name = "`rei (at) ftvkyo.me`"
-params = { img = "icon/email.svg" }
-weight = 10
-
-[[menu.contacts]]
-name = "Telegram: [`@ftvkyo`](https://t.me/ftvkyo)"
-params = { img = "icon/telegram.svg" }
-weight = 20
-
-[[menu.contacts]]
-name = "Discord: `@ftvkyo`"
-params = { img = "icon/discord.svg" }
-weight = 30
-
 [[menu.about]]
 name = "`rei (at) ftvkyo.me`"
 params = { img = "icon/email.svg" }

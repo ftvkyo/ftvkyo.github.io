@@ -19,7 +19,3 @@ My pronouns are she/they.
 
 I work as a Software Engineer and like doing various tech stuff as a hobby.
 This website was created so I could present my work and share my notes with other people.
-
-## Contact me
-
-{{< socials "contacts" >}}
