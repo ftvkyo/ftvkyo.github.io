@@ -36,13 +36,6 @@
                     </div>
                 {{ end }}
 
-                {{ range .Translations }}
-                    <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">
-                        {{ partial "icon/language.svg" . }}
-                        {{ .Language.Label }}
-                    </a>
-                {{ end }}
-
                 {{ range .Params.tags }}
                     {{ $href := print (relLangURL "tags/") (urlize .) }}
                     <a href="{{ $href }}" lang="en-GB">

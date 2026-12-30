@@ -20,31 +20,6 @@
         {{ end }}
     </nav>
 
-    {{/* This page in every language, or their home page where it has no translation */}}
-    <nav class="languages" aria-label="Language, язык, toki">
-        {{ range hugo.Sites }}
-            {{ $page := .Home }}
-            {{ if ne $.Kind "404" }}
-                {{ range $.AllTranslations }}
-                    {{ if eq .Language.Lang $page.Language.Lang }}{{ $page = . }}{{ end }}
-                {{ end }}
-            {{ end }}
-            {{ $locale := .Language.Locale }}
-            <a
-                {{ if eq $page $.Page }}
-                    aria-current="page"
-                {{ end }}
-                href="{{ $page.RelPermalink }}" hreflang="{{ $locale }}" lang="{{ $locale }}"
-            >
-                {{- if eq $locale "tok" -}}
-                    <ruby>{{ .Language.Label }}<rt aria-hidden="true">&#8203;{{ .Language.Label }}</rt></ruby>
-                {{- else -}}
-                    {{ .Language.Label }}
-                {{- end -}}
-            </a>
-        {{ end }}
-    </nav>
-
     {{/* The side with a value is the one to remember, as an attribute of <html>; the other is the default */}}
     {{ if eq site.Language.Lang "tok" }}
         <div id="switch" role="radiogroup" aria-label="Latin letters above the glyphs" hidden>
@@ -67,6 +42,8 @@
             <label for="switch-right" class="hand">{{ T "authenticity" }}</label>
         </div>
     {{ end }}
+
+    {{ partial "languages.html" . }}
 
     <script>
         {

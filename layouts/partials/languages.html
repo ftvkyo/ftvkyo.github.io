@@ -1,0 +1,31 @@
+{{/* This page in every language, or a grey name where it has no translation */}}
+<nav class="languages" aria-label="Language, язык, toki">
+    {{ partial "icon/language.svg" . }}
+    {{ range hugo.Sites }}
+        {{ $locale := .Language.Locale }}
+        {{ $label := .Language.Label }}
+        {{ if eq $locale "tok" }}
+            {{ $label = printf `<ruby>%s<rt aria-hidden="true">&#8203;%s</rt></ruby>` $label $label | safeHTML }}
+        {{ end }}
+
+        {{ $page := false }}
+        {{ if eq $.Kind "404" }}
+            {{ $page = .Home }}
+        {{ else }}
+            {{ range where $.AllTranslations "Language.Locale" $locale }}{{ $page = . }}{{ end }}
+        {{ end }}
+
+        {{ with $page }}
+            <a
+                {{ if eq . $.Page }}
+                    aria-current="page"
+                {{ end }}
+                href="{{ .RelPermalink }}" hreflang="{{ $locale }}" lang="{{ $locale }}"
+            >
+                {{- $label -}}
+            </a>
+        {{ else }}
+            <span lang="{{ $locale }}" aria-disabled="true">{{ $label }}</span>
+        {{ end }}
+    {{ end }}
+</nav>
