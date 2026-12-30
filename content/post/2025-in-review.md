@@ -27,7 +27,7 @@ My name is Rei, and my pronouns are she/they.
 
 {{% details `Для русскоговорящих (For Russian speakers)` %}}
 
-Меня зовут Рей (произносится "Рэй").
+Меня зовут Рэй.
 Я использую местоимения она/они.
 
 {{% /details %}}

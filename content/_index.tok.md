@@ -14,7 +14,7 @@
 </div>
 
 toki a
-mi jan nanpa ala
+mi jan nanpa ala anu <span lang="en-GB">Rei</span>
 nimi ante mi li `ftvkyo`
 
 mi pali e ilo sona
