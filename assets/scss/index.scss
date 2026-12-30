@@ -34,7 +34,23 @@ html[data-font="hand"] {
     font-family: f.$font-pona;
     line-height: normal;
     // Below the glyphs and the line of a long pi, for these not to break it
-    text-underline-offset: 42%;
+    text-underline-offset: 52%;
+
+    // Glyphs are larger than letters, and headings have room to be less so
+    h1 {
+        font-size: 1.6em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-size: 1.1em;
+    }
 
     // A sentence is a line of its own, instead of ending with a full stop
     main p:not(nav p) {
@@ -57,14 +73,18 @@ ruby {
 
 rt {
     font-family: f.$font-heading;
-    font-size: 0.6em;
+    font-size: 0.85em;
     font-weight: normal;
-    color: c.$grey-70;
+    color: c.$grey-80;
     text-shadow: none;
     user-select: none;
 
     // Keeps the letters of neighbours apart
     padding: 0 0.2em;
+
+    :is(h1, h2, h3, h4, h5, h6, .menu, .title) & {
+        font-size: 0.75em;
+    }
 
     // The switch itself always shows both sides
     html[data-ruby="off"] :not(label) > ruby > & {
@@ -186,6 +206,10 @@ header {
 
         html[lang="ru"] & {
             font-size: s.$text-nav-ru;
+        }
+
+        html[lang="tok"] & {
+            font-size: s.$text-nav-tok;
         }
 
         display: flex;
@@ -1031,6 +1055,10 @@ ul.cards {
             font-size: s.$text-title;
             font-family: var(--font-heading);
             text-decoration: none;
+
+            html[lang="tok"] & {
+                font-size: s.$text-title-tok;
+            }
         }
 
         .thumbnail {
