@@ -33,11 +33,11 @@ To be added:
 
 ### Philippines, January 2020
 
-{{< figure src=`2020-01-01-Philippines.svg` >}}
+{{< figure src=`2020-01-01-Philippines.svg` alt=`Floorplan of a long and narrow flat, with a bedroom behind the living room and the kitchen` >}}
 
 ### Hong Kong, September 2020
 
-{{< figure src=`2020-09-01-HongKong.svg` >}}
+{{< figure src=`2020-09-01-HongKong.svg` alt=`Floorplan of a large flat with several bedrooms and a long kitchen` >}}
 
 {{% aside %}}
 
@@ -51,24 +51,24 @@ To be added:
 
 ### Cambridge, September 2021
 
-{{< figure src=`2021-09-01-Cambridge.svg` >}}
+{{< figure src=`2021-09-01-Cambridge.svg` alt=`Floorplan of a shared flat, with several rooms around a hallway` >}}
 
 ### Edinburgh, September 2022
 
-{{< figure src=`2022-09-10-Edinburgh.webp` >}}
+{{< figure src=`2022-09-10-Edinburgh.webp` alt=`Pencil floorplan on lined paper: a living room with a kitchen, and a bedroom` >}}
 
 ### Edinburgh, March 2023
 
-{{< figure src=`2023-03-09-Edinburgh.svg` >}}
+{{< figure src=`2023-03-09-Edinburgh.svg` alt=`Floorplan of a flat with a bay window: a living room with a kitchen, a bedroom and a bathroom` >}}
 
 ### Edinburgh, August 2023
 
-{{< figure src=`2023-08-27-Edinburgh.svg` >}}
+{{< figure src=`2023-08-27-Edinburgh.svg` alt=`The same flat, with the furniture moved and drawn in more detail` >}}
 
 ### Edinburgh, November 2024
 
-{{< figure src=`2024-11-13-Edinburgh.svg` >}}
+{{< figure src=`2024-11-13-Edinburgh.svg` alt=`The same flat, turned around, with the furniture moved again` >}}
 
 ### Edinburgh, May 2025
 
-{{< figure src=`2025-05-04-Edinburgh.svg` >}}
+{{< figure src=`2025-05-04-Edinburgh.svg` alt=`Floorplan of the next flat: a living room with a kitchen, a bedroom, a bathroom and a hallway, with the lamps marked` >}}

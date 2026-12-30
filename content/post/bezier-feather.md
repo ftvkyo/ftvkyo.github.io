@@ -205,75 +205,75 @@ $$
 
 Now, if we calculate $lerp(\vec{A}, \vec{B}, t)$ for all $t \in [0, 1]$ for some fixed $\vec{A}$ and $\vec{B}$, we get a set of points that live on the line segment connecting $A$ and $B$.
 
-{{< figure src=`lerp.svg` caption=`` >}}
+{{< figure src=`lerp.svg` alt=`Vectors A and B with a line between their ends, points spread evenly along that line, and the vectors that lead to those points` caption=`` >}}
 
 [lerp]: https://en.wikipedia.org/wiki/Linear_interpolation
 
 ### Quadratic Bézier curves
 
 {{< row >}}
-{{< figure src=`bezier-quadratic-1.svg` caption=`` >}}
-{{< figure src=`bezier-quadratic-2.svg` caption=`` >}}
+{{< figure src=`bezier-quadratic-1.svg` alt=`Points P0, P1 and P2 joined by two lines, three times` caption=`` >}}
+{{< figure src=`bezier-quadratic-2.svg` alt=`The same lines, divided into 2, 4 and 8 equal parts` caption=`` >}}
 {{< /row >}}
 
 {{< row >}}
-{{< figure src=`bezier-quadratic-3.svg` caption=`` >}}
-{{< figure src=`bezier-quadratic-4.svg` caption=`` >}}
+{{< figure src=`bezier-quadratic-3.svg` alt=`The division points of the two lines joined in pairs, with a point of the curve on each new line` caption=`` >}}
+{{< figure src=`bezier-quadratic-4.svg` alt=`The points of the curve joined from P0 to P2: the more of them, the smoother the curve` caption=`` >}}
 {{< /row >}}
 
 
 ### Cubic Bézier curves
 
 {{< row >}}
-{{< figure src=`bezier-cubic-1.svg` caption=`` >}}
-{{< figure src=`bezier-cubic-2.svg` caption=`` >}}
+{{< figure src=`bezier-cubic-1.svg` alt=`Points P0 to P3 joined by three lines, as an arch and as a zigzag` caption=`` >}}
+{{< figure src=`bezier-cubic-2.svg` alt=`The same lines, divided into equal parts` caption=`` >}}
 {{< /row >}}
 
 {{< row >}}
-{{< figure src=`bezier-cubic-3.svg` caption=`` >}}
-{{< figure src=`bezier-cubic-4.svg` caption=`` >}}
+{{< figure src=`bezier-cubic-3.svg` alt=`The division points of neighbouring lines joined in pairs` caption=`` >}}
+{{< figure src=`bezier-cubic-4.svg` alt=`Points on the new lines joined once more, with a point of the curve on each of the last lines` caption=`` >}}
 {{< /row >}}
 
-{{< figure src=`bezier-cubic-5.svg` caption=`` >}}
+{{< figure src=`bezier-cubic-5.svg` alt=`The points of the curves joined from P0 to P3: an arch and an S shape` caption=`` >}}
 
 
 ### Derivative of a Bézier curve
 
 
-{{< figure src=`bezier-derivative.svg` caption=`` >}}
+{{< figure src=`bezier-derivative.svg` alt=`A quadratic curve from P0 to P2, with arrows along its direction at the start, in the middle and at the end` caption=`` >}}
 
 
 ### Stroke expansion
 
 {{< row >}}
-{{< figure src=`stroke-expansion-1.svg` caption=`` >}}
-{{< figure src=`stroke-expansion-2.svg` caption=`` >}}
+{{< figure src=`stroke-expansion-1.svg` alt=`Neighbouring points Pn and Pn+1 on a curve` caption=`` >}}
+{{< figure src=`stroke-expansion-2.svg` alt=`Long arrows from both points, along the direction of the curve` caption=`` >}}
 {{< /row >}}
 
 {{< row >}}
-{{< figure src=`stroke-expansion-3.svg` caption=`` >}}
-{{< figure src=`stroke-expansion-4.svg` caption=`` >}}
+{{< figure src=`stroke-expansion-3.svg` alt=`The same arrows, both of the same short length` caption=`` >}}
+{{< figure src=`stroke-expansion-4.svg` alt=`Arrows from both points to both sides, across the curve, with their ends joined into the edges of a stroke` caption=`` >}}
 {{< /row >}}
 
 
 ## Putting it all together
 
-{{< figure src=`openscad-curves.webp` caption=`` >}}
+{{< figure src=`openscad-curves.webp` alt=`Quadratic and cubic curves in OpenSCAD, as points, as strokes of even width and as strokes of changing width` caption=`` >}}
 
 {{< row >}}
-{{< figure src=`openscad-original-stem.webp` caption=`` >}}
-{{< figure src=`openscad-original-barbs.webp` caption=`` >}}
-{{< figure src=`openscad-original-assembly.webp` caption=`` >}}
+{{< figure src=`openscad-original-stem.webp` alt=`The original stem: a curved stroke that narrows towards the tip, with its four control points` caption=`` >}}
+{{< figure src=`openscad-original-barbs.webp` alt=`The original barbs, on both sides of the stem` caption=`` >}}
+{{< figure src=`openscad-original-assembly.webp` alt=`The original feather, with the stem and the barbs together` caption=`` >}}
 {{< /row >}}
 
 {{< row >}}
-{{< figure src=`openscad-new-stem.webp` caption=`` >}}
-{{< figure src=`openscad-new-barbs.webp` caption=`` >}}
+{{< figure src=`openscad-new-stem.webp` alt=`The new stem, a longer and thinner stroke` caption=`` >}}
+{{< figure src=`openscad-new-barbs.webp` alt=`The new barbs, finer, and in a smoother outline` caption=`` >}}
 {{< /row >}}
 
 {{< row >}}
-{{< figure src=`openscad-new-barbs-control.webp` caption=`` >}}
-{{< figure src=`openscad-new-assembly.webp` caption=`` >}}
+{{< figure src=`openscad-new-barbs-control.webp` alt=`Control points at both ends of the feather, and one barb magnified with its own four control points` caption=`` >}}
+{{< figure src=`openscad-new-assembly.webp` alt=`The new feather, with the stem and the barbs together` caption=`` >}}
 {{< /row >}}
 
 

@@ -137,7 +137,7 @@ fuck it we ball.*
 [donut]: https://github.com/ftvkyo/donut
 [^topo-torus]: Wikipedia: [Wraparound](https://en.wikipedia.org/wiki/Wraparound_(video_games))
 
-{{< figure src=`/img/post/visibility-polygon/render.webp` >}}
+{{< figure src=`/img/post/visibility-polygon/render.webp` alt=`Разноцветные огни на кирпичных стенах пещеры, с тенями за углами` >}}
 
 Одна из моих любимых частей проекта — реализация алгоритма вычисления [многоугольников видимости][visibility-polygon].
 Я потратила много времени на написание поста об этом, но на момент публикации он всё ещё [находится в черновиках][visibility-polygon-post-draft].

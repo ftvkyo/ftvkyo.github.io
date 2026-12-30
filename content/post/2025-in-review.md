@@ -141,7 +141,7 @@ The project is called [`donut`][donut] because, like Towerfall, it is topologica
 [donut]: https://github.com/ftvkyo/donut
 [^topo-torus]: Wikipedia: [Wraparound](https://en.wikipedia.org/wiki/Wraparound_(video_games))
 
-{{< figure src=`/img/post/visibility-polygon/render.webp` >}}
+{{< figure src=`/img/post/visibility-polygon/render.webp` alt=`Lights of all colours on the brick walls of a cave, with shadows behind the corners` >}}
 
 One of my favourite parts of the project is an implementation of an algorithm for calculating [Visibility Polygons][visibility-polygon].
 I spent a long time writing a post about it, but the post is [still a draft][visibility-polygon-post-draft] at the time of publishing.

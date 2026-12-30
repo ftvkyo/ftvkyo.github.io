@@ -287,7 +287,7 @@ Instead of keeping track of just the nearest segment, we will keep track of all 
 As the sweep line goes through segment endpoints, we will be "activating" and "deactivating" corresponding segments.
 In practice, given some endpoint, it can be difficult to tell what to do with it on the fly.
 For this reason, all endpoints are designated as $\text{Start}$ or $\text{End}$ events.
-See [Ordering endpoints within a segment](#ordering-endpoints-within-a-segment).
+See [Ordering endpoints within a segment](#ordering-endpoints).
 
 To keep track of currently active segments, an ordered set can be used.
 Common implementations of ordered sets [^ordered-sets] can do insertion and removal in $O(\text{log} \, n)$ time -- that's exactly what we need!

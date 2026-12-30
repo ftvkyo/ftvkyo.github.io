@@ -622,7 +622,7 @@ double_helix_bridges(
 
 ## Interpolated extrusion
 
-{{% figure src=`interpolate-extrude.webp` %}}
+{{% figure src=`interpolate-extrude.webp` alt=`A solid that is round at the bottom and turns into a hexagon at the top` %}}
 
 This shows how to extrude while interpolating between two outlines.
 It reuses the `pts_extrude` module from previous examples.
