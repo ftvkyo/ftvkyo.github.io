@@ -4,6 +4,10 @@
     <h1 class="{{ .Params.titleClass }}">{{ partial "ruby.html" (.Title | markdownify) }}</h1>
     {{ partial "ruby.html" .Content }}
 
+    {{ if eq .Path "/post" }}
+        {{ partial "tags.html" . }}
+    {{ end }}
+
     <ul class="cards">
         {{ range $pages }}
             {{ partial "list-item.html" . }}

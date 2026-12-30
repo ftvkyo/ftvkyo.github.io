@@ -1,3 +1,11 @@
 <footer class="only-screen">
+    {{ with site.GetPage "/post" }}
+        {{ with .OutputFormats.Get "rss" }}
+            <a href="{{ .RelPermalink }}" lang="en-GB">
+                {{ partial "icon/rss.svg" . }}
+                RSS
+            </a>
+        {{ end }}
+    {{ end }}
     {{ $.Site.Params.footer | markdownify }}
 </footer>

@@ -1,0 +1,5 @@
+<nav class="tags only-screen" aria-label="Tags">
+    {{ range site.Taxonomies.tags.Alphabetical }}
+        <a href="{{ .Page.RelPermalink }}" lang="en-GB">{{ .Page.Data.Term }}</a>
+    {{ end }}
+</nav>

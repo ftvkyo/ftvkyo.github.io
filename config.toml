@@ -120,3 +120,8 @@ weight = 30
 name = "[ftvkyo.me](https://ftvkyo.me)"
 params = { img = "icon/person.svg" }
 weight = 40
+
+[[menu.about]]
+name = "[My photos](https://photos.app.goo.gl/H7bp4sdnDGMxJViMA)"
+params = { img = "icon/photos.svg", onlyScreen = true }
+weight = 50

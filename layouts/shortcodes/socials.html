@@ -1,7 +1,9 @@
 <div class="socials {{ .Get 0 }}">
     {{ range (index .Site.Menus (.Get 0)) }}
-        {{ partial .Params.img . }}
-        {{ $text := print .Name }}
-        <span>{{ $text | markdownify }}</span>
+        <div{{ if .Params.onlyScreen }} class="only-screen"{{ end }}>
+            {{ partial .Params.img . }}
+            {{ $text := print .Name }}
+            <span>{{ $text | markdownify }}</span>
+        </div>
     {{ end }}
 </div>

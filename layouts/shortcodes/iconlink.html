@@ -1,5 +1,0 @@
-{{- if not (.Get 1) }}{{ partial "problem.html" (dict "position" .Position "message" "iconlink needs an icon and an address") }}{{ end -}}
-<a class="iconlink" href="{{ (.Get 1) }}">
-{{ partial (printf "icon/%s.svg" (.Get 0)) }}
-{{ .Inner }}
-</a>
