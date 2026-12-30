@@ -7,5 +7,12 @@ contents = "insa lipu"
 draft = "pini ala"
 posts-with-tag = "lipu pi(nimi ni):"
 
+enlarge = "o suli e sitelen"
+picture = "sitelen"
+close = "o pini"
+zoom = "suli ale"
+previous = "sitelen pini"
+next = "sitelen kama"
+
 [minutes]
 other = "tenpo lili {{ .Count }}"

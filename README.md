@@ -110,6 +110,10 @@ An image goes in `assets/img/<path of the page>/`, and in the page:
 `caption` can have markdown, and is also the text for those who can't see the image, unless `alt` says something else.
 Photos get their size and their smaller files from the build, so they can be as large as the camera made them.
 
+A click on an image, a diagram or a chart enlarges it, with its caption below.
+A click on it there zooms in and out, and a click beside it, the cross or Esc closes it; this much works without scripts.
+`assets/js/viewer.js` adds the steps to the previous and the next one, by buttons and arrow keys, and zooming by two fingers or Ctrl and the wheel.
+
 Figures inside a `row` are side by side on wide screens, all of the same height:
 
 ```md

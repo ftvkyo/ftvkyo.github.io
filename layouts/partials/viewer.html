@@ -1,0 +1,26 @@
+{{- /* What a click on a picture opens: `image` is its largest file, `caption` HTML, and `page` where it is.
+Works without scripts, and `viewer.js` adds the steps between pictures and zooming by gesture.
+Returns the `id` to open it by, and its `html`. */ -}}
+{{- .page.Store.Add "viewers" 1 -}}
+{{- $id := printf "view-%d" (.page.Store.Get "viewers") -}}
+
+{{- /* Drawings can get any size, so they fill the window by their shape */ -}}
+{{- $ratio := 0.0 -}}
+{{- if strings.HasSuffix .image.RelPermalink ".svg" -}}
+  {{- $ratio = 1.0 -}}
+  {{- range findRESubmatch `viewBox="[\d.-]+[ ,]+[\d.-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"` .image.Content 1 -}}
+    {{- $ratio = div (float (index . 1)) (float (index . 2)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $html := printf `<div class="viewer" id="%s" popover role="dialog" aria-label="%s">` $id (htmlEscape (or .alt (T "picture"))) -}}
+{{- /* Behind everything else, for a click beside the picture */ -}}
+{{- $html = printf `%s<button class="beside" type="button" popovertarget="%s" tabindex="-1" aria-hidden="true"></button>` $html $id -}}
+{{- $html = printf `%s<button class="close" type="button" popovertarget="%s" aria-label="%s" autofocus>×</button>` $html $id (T "close") -}}
+{{- $html = printf `%s<button class="previous" type="button" aria-label="%s">‹</button>` $html (T "previous") -}}
+{{- $html = printf `%s<button class="next" type="button" aria-label="%s">›</button>` $html (T "next") -}}
+{{- $style := cond (gt $ratio 0.0) (printf ` style="--ratio: %g"` $ratio) "" -}}
+{{- /* `lazy` keeps the browser from downloading it before it is opened */ -}}
+{{- $html = printf `%s<label class="frame"><input type="checkbox" autocomplete="off" aria-label="%s"><img src="%s" alt="" loading="lazy"%s></label>` $html (T "zoom") .image.RelPermalink $style -}}
+{{- $html = printf `%s<div class="caption">%s</div></div>` $html .caption -}}
+{{- return dict "id" $id "html" (safeHTML $html) -}}

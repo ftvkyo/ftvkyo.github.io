@@ -10,6 +10,13 @@ contents = "Table of Contents"
 draft = "Draft"
 posts-with-tag = "Posts with this tag:"
 
+enlarge = "View larger"
+picture = "Picture"
+close = "Close"
+zoom = "Full size"
+previous = "Previous picture"
+next = "Next picture"
+
 [minutes]
 one = "{{ .Count }} minute"
 other = "{{ .Count }} minutes"

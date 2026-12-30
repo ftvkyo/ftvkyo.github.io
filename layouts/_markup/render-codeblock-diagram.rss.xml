@@ -1,0 +1,2 @@
+{{- /* Feed readers know no popovers */ -}}
+{{- partial "diagram.html" (dict "block" . "viewer" false) -}}

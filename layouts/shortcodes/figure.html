@@ -25,11 +25,10 @@
   {{- end -}}
 
   {{- $large := or (and $photo $photo.large) . -}}
-  {{- $.Page.Store.Add "figures" 1 -}}
-  {{- $id := printf "view-%d" ($.Page.Store.Get "figures") -}}
+  {{- $viewer := partial "viewer.html" (dict "page" $.Page "image" $large "alt" $alt "caption" $caption) -}}
 
   <figure{{ with $photo }} class="photo" style="--ratio: {{ .ratio }}"{{ end }}>
-    <button class="view" type="button" popovertarget="{{ $id }}" title="View larger">
+    <button class="view" type="button" popovertarget="{{ $viewer.id }}" title="{{ T "enlarge" }}">
       {{- with $photo }}
       <img src="{{ .image.RelPermalink }}" srcset="{{ .srcset }}" sizes="{{ $sizes }}" width="{{ .image.Width }}" height="{{ .image.Height }}" alt="{{ $alt }}" loading="{{ $loading }}">
       {{- else }}
@@ -38,13 +37,8 @@
     </button>
     {{- with $caption }}
     <figcaption><p>{{ . }}</p></figcaption>
-    {{- end -}}
-    {{- /* `lazy` keeps the browser from downloading it before it is opened */}}
-    <div class="viewer" id="{{ $id }}" popover role="dialog" aria-label="{{ or $alt "Image" }}">
-      <button type="button" popovertarget="{{ $id }}" aria-label="Close" autofocus>
-        <img src="{{ $large.RelPermalink }}" alt="" loading="lazy">
-      </button>
-    </div>
+    {{- end }}
+    {{ $viewer.html }}
   </figure>
 {{- else -}}
   {{- partial "problem.html" (dict "position" $position "message" (printf "no image `%s`" $src)) -}}

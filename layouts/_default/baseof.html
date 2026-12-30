@@ -44,10 +44,13 @@
         {{ if or .IsHome (eq .Title .Site.Title) }}{{ $title = .Site.Title }}{{ end }}
         <title>{{ $title }}</title>
 
-        <!-- Force content rendering before checking for "hasMath" -->
+        <!-- Force content rendering before checking for "hasMath" and "viewers" -->
         {{ $noop := .WordCount }}
         {{ if .Page.Store.Get "hasMath" }}
             <link href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" rel="stylesheet">
+        {{ end }}
+        {{ if .Page.Store.Get "viewers" }}
+            <script defer src="{{ (resources.Get "js/viewer.js").RelPermalink }}"></script>
         {{ end }}
     </head>
     <body>
