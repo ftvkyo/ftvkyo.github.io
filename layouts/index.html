@@ -2,7 +2,7 @@
     {{ partialCached "check-locations.html" . }}
 
     {{ if .Title }}
-        <h1>{{ .Title }}</h1>
+        <h1>{{ partial "ruby.html" .Title }}</h1>
     {{ end }}
-    {{ .Content }}
+    {{ partial "ruby.html" .Content }}
 {{ end }}

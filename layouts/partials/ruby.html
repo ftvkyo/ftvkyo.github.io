@@ -1,0 +1,18 @@
+{{- /* HTML as it is, but in toki pona every word gets its Latin letters above: the font turns the word itself into a glyph */ -}}
+{{- $html := string . -}}
+{{- if eq site.Language.Lang "tok" -}}
+  {{- /* A name in a cartouche, `[...]`, or words over a long pi, `pi(...)`, are drawn as one, so they share a <ruby> */ -}}
+  {{- $skip := `<(?:pre|code|script|style)\b.*?</(?:pre|code|script|style)>|<span lang=.*?</span>|<div class="problem".*?</div>|<[^>]*>|&#?\w+;` -}}
+  {{- $word := `\[[a-z .:]+\]|\bpi\([a-z ]+\)|\b[a-z]+\b` -}}
+  {{- /* Browsers hide an <rt> with the same text as its base, so it starts with a zero-width space */ -}}
+  {{- $html = replaceRE (printf `(?s)(%s)|(%s)` $skip $word) `$1<ruby>$2<rt aria-hidden="true">&#8203;$2</rt></ruby>` $html -}}
+  {{- $html = replace $html `<ruby><rt aria-hidden="true">&#8203;</rt></ruby>` "" -}}
+
+  {{- $html = replaceRE `;pi\(([^)]*)\)</rt>` `;pi $1</rt>` $html -}}
+  {{- /* A name is the first letters of its words */ -}}
+  {{- range findRESubmatch `;\[([^\]]*)\]</rt>` $html | uniq -}}
+    {{- $name := replaceRE `\b(\w)\w*[ .:]*` "$1" (index . 1) | strings.FirstUpper -}}
+    {{- $html = replace $html (index . 0) (printf ";%s</rt>" $name) -}}
+  {{- end -}}
+{{- end -}}
+{{- return safeHTML $html -}}

@@ -26,7 +26,7 @@
 
 // Takes what gribouille's `theme` takes, to change a part of it for one chart
 #let site = {
-  let written = element-text(font: "Rei Hand", size: 15pt, colour: ink)
+  let written = element-text(font: hand-font, size: 15pt, colour: ink)
   theme.with(
     ink: soft, paper: back, accent: pink, palette: hues,
     text: element-text(font: "Montserrat", size: 11pt, colour: soft),

@@ -1,8 +1,8 @@
 {{ define "main" }}
     {{ $pages := cond (eq .Params.alphabetic true) .Pages.ByTitle .Pages.ByPublishDate.Reverse }}
 
-    <h1 class="{{ .Params.titleClass }}">{{ .Title | markdownify }}</h1>
-    {{ .Content }}
+    <h1 class="{{ .Params.titleClass }}">{{ partial "ruby.html" (.Title | markdownify) }}</h1>
+    {{ partial "ruby.html" .Content }}
 
     <ul class="cards">
         {{ range $pages }}

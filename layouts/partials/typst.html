@@ -4,7 +4,7 @@
   {{- /* Hugo asks again only when the request changes: the header is for changes to the library and the data */ -}}
   {{- $library := "" -}}
   {{- range resources.Match "diagram/**" }}{{ $library = print $library .Content }}{{ end -}}
-  {{- $options := dict "method" "post" "body" $ "headers" (dict "X-Library" (sha256 $library)) -}}
+  {{- $options := dict "method" "post" "body" $ "headers" (dict "X-Library" (sha256 $library) "X-Language" site.Language.Lang) -}}
   {{- with try (resources.GetRemote . $options) -}}
     {{- with .Err -}}
       {{- $result = dict "error" (print .) -}}

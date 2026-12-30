@@ -17,10 +17,15 @@
 
         <link rel="preload" href="/fonts/ReiHand-Regular.otf" as="font" type="font/otf" crossorigin>
         <link rel="preload" href="/fonts/ReiHand-Bold.otf" as="font" type="font/otf" crossorigin>
+        {{ if eq site.Language.Lang "tok" }}
+            <link rel="preload" href="/fonts/ReiHandPona-Regular.otf" as="font" type="font/otf" crossorigin>
+            <link rel="preload" href="/fonts/ReiHandPona-Bold.otf" as="font" type="font/otf" crossorigin>
+        {{ end }}
 
         <script>
-            if (localStorage.getItem("font") === "hand") {
-                document.documentElement.dataset.font = "hand";
+            for (const name of ["font", "ruby"]) {
+                const value = localStorage.getItem(name);
+                if (value) document.documentElement.dataset[name] = value;
             }
         </script>
 

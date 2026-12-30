@@ -11,6 +11,7 @@ html {
     color: c.$grey-100;
     background-color: c.$grey-00;
 
+    --font-heading: #{f.$font-heading};
     --font-prose: #{f.$font-prose};
     --font-monospace: #{f.$font-monospace};
 
@@ -23,6 +24,44 @@ html[data-font="hand"] {
     --font-monospace: #{f.$font-monospace-hand};
 
     line-height: normal;
+}
+
+// Text in toki pona is in sitelen pona, with its Latin letters above
+
+[lang="tok"] {
+    --font-heading: #{f.$font-pona};
+
+    font-family: f.$font-pona;
+    line-height: normal;
+
+    // What the templates say is in English
+    [lang]:not([lang="tok"]) {
+        --font-heading: #{f.$font-heading};
+
+        font-family: var(--font-prose);
+    }
+}
+
+ruby {
+    // Spread out, the line of a cartouche or a long pi would have gaps
+    ruby-align: center;
+}
+
+rt {
+    font-family: f.$font-heading;
+    font-size: 0.6em;
+    font-weight: normal;
+    color: c.$grey-70;
+    text-shadow: none;
+    user-select: none;
+
+    // Keeps the letters of neighbours apart
+    padding: 0 0.2em;
+
+    // The switch itself always shows both sides
+    html[data-ruby="off"] :not(label) > ruby > & {
+        display: none;
+    }
 }
 
 body {
@@ -93,7 +132,7 @@ h4,
 h5,
 h6 {
     color: c.$pink;
-    font-family: f.$font-heading;
+    font-family: var(--font-heading);
 }
 
 h1 {
@@ -164,7 +203,7 @@ header {
     // Keep the header's dimensions on toggling the font
     line-height: normal;
 
-    #font-switch:not([hidden]) {
+    #switch:not([hidden]) {
         // Equal side columns center the toggle itself, not the whole row
         display: grid;
         grid-template-columns: 1fr auto 1fr;
@@ -182,12 +221,15 @@ header {
             cursor: pointer;
         }
 
-        label[for="font-prose"] {
-            font-family: f.$font-prose;
+        label:first-child {
             text-align: end;
         }
 
-        label[for="font-hand"] {
+        .prose {
+            font-family: f.$font-prose;
+        }
+
+        .hand {
             font-family: f.$font-heading;
         }
     }
@@ -240,7 +282,7 @@ header {
                 background-color 100ms ease-in-out;
         }
 
-        #font-hand:checked ~ .slider {
+        #switch-right:checked ~ .slider {
             transform: translateX($size);
             background-color: c.$pink;
         }
@@ -819,7 +861,7 @@ ul.cards {
             margin: 0.5em 0;
 
             font-size: s.$text-title;
-            font-family: f.$font-heading;
+            font-family: var(--font-heading);
             text-decoration: none;
         }
 

@@ -1,7 +1,7 @@
 <li>
     <div>
         <a class="title" href="{{ .RelPermalink }}">
-            {{ .Title }}
+            {{ partial "ruby.html" .Title }}
         </a>
         {{ partial "metadata.html" . }}
     </div>

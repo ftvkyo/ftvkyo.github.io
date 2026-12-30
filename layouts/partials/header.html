@@ -1,4 +1,4 @@
-<header class="only-screen">
+<header class="only-screen" lang="en-GB">
     <nav>
         {{ range .Site.Menus.main }}
             <a
@@ -15,30 +15,46 @@
         {{ end }}
     </nav>
 
-    <div id="font-switch" role="radiogroup" aria-label="Font" hidden>
-        <label for="font-prose">readability</label>
-        <div class="toggle">
-            <input type="radio" name="font" id="font-prose" autocomplete="off" checked>
-            <input type="radio" name="font" id="font-hand" autocomplete="off">
-            <div class="slider"></div>
+    {{/* The side with a value is the one to remember, as an attribute of <html>; the other is the default */}}
+    {{ if eq site.Language.Lang "tok" }}
+        <div id="switch" role="radiogroup" aria-label="Latin letters above the glyphs" hidden>
+            <label for="switch-left" lang="tok">sitelen pona</label>
+            <div class="toggle">
+                <input type="radio" name="ruby" value="off" id="switch-left" autocomplete="off">
+                <input type="radio" name="ruby" value="" id="switch-right" autocomplete="off" checked>
+                <div class="slider"></div>
+            </div>
+            <label for="switch-right" lang="tok">{{ partial "ruby.html" "toki pona" }}</label>
         </div>
-        <label for="font-hand">authenticity</label>
-    </div>
+    {{ else }}
+        <div id="switch" role="radiogroup" aria-label="Font" hidden>
+            <label for="switch-left" class="prose">readability</label>
+            <div class="toggle">
+                <input type="radio" name="font" value="" id="switch-left" autocomplete="off" checked>
+                <input type="radio" name="font" value="hand" id="switch-right" autocomplete="off">
+                <div class="slider"></div>
+            </div>
+            <label for="switch-right" class="hand">authenticity</label>
+        </div>
+    {{ end }}
 
     <script>
-        const root = document.documentElement;
-        const hand = document.getElementById("font-hand");
-        const fontSwitch = document.getElementById("font-switch");
-        hand.checked = root.dataset.font === "hand";
-        fontSwitch.hidden = false;
-        fontSwitch.addEventListener("change", () => {
-            if (hand.checked) {
-                root.dataset.font = "hand";
-                localStorage.setItem("font", "hand");
-            } else {
-                delete root.dataset.font;
-                localStorage.removeItem("font");
+        {
+            const { dataset } = document.documentElement;
+            const div = document.getElementById("switch");
+            for (const input of div.querySelectorAll("input")) {
+                input.checked = input.value === (dataset[input.name] ?? "");
             }
-        });
+            div.hidden = false;
+            div.addEventListener("change", ({ target: { name, value } }) => {
+                if (value) {
+                    dataset[name] = value;
+                    localStorage.setItem(name, value);
+                } else {
+                    delete dataset[name];
+                    localStorage.removeItem(name);
+                }
+            });
+        }
     </script>
 </header>

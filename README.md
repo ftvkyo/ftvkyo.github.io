@@ -21,6 +21,21 @@ A mistake says what it is and where, and goes away once it is fixed:
 - in a diagram, in an image, in maths, in a link inside the site or in raw HTML, it shows up in its place on the page, and fails a build
 - in front matter, a shortcode, a template or a style, it stops Hugo, and shows up above the last good page
 
+### Languages
+
+`post.md` is in English, `post.ru.md` in Russian, and `post.tok.md` in toki pona.
+
+Toki pona is written in Latin letters, and Rei Hand Pona draws them as sitelen pona:
+
+- `[sona olin nasin jan ala]` is a name in a cartouche, read by the first letters of its words
+- `pi(ilo sona)` stretches pi under the words
+- `<span lang="en">Edinburgh</span>` keeps words of another language in letters
+
+The letters are also above the glyphs, and the switch at the top hides them: on these pages, it is about that instead of the font.
+Feeds have only the letters, as their readers do not have the font.
+
+In a post in another language, `<span lang="tok">toki pona</span>` is in glyphs.
+
 ### Diagrams
 
 `diagrams.py` draws the diagrams in posts with [typst](https://typst.app) and [fletcher](https://typst.app/universe/package/fletcher).
@@ -47,6 +62,8 @@ A mistake says what it is and where, and goes away once it is fixed:
 - `alt` is for those who cannot see the diagram, and `caption` is optional
 - `assets/diagram/flow.typ` explains `flow`, `edge` and `group`
 - `assets/diagram/theme.typ` has the colours and the type
+- In a post in toki pona, what `flow` writes by hand is in glyphs, and its small text in letters
+  - `pona(13)[toki pona]` is in glyphs in a post in any language
 - Any other typst works in the block too
 
 ### Charts

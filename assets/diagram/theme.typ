@@ -26,10 +26,22 @@
 // Type //
 //////////
 
-// Rei Hand is small for its size, which the site evens out with the same factor
-#let hand(size, body, fill: ink, weight: "regular") = text(
+// Both hands are small for their size, which the site evens out with the same factor
+#let latin(size, body, fill: ink, weight: "regular") = text(
   font: "Rei Hand", size: size * 1.5pt, fill: fill, weight: weight, bottom-edge: -0.14em, body,
 )
+// Toki pona in Latin letters, drawn as glyphs; `[...]` is a name in a cartouche, and `pi(...)` a long pi
+#let pona(size, body, fill: ink, weight: "regular") = text(
+  font: ("Rei Hand Pona", "Rei Hand"), size: size * 1.5pt, fill: fill, weight: weight,
+  top-edge: 0.95em, bottom-edge: -0.27em, body,
+)
+
+// What is written by hand is in sitelen pona on a page in toki pona
+#let (hand, hand-font) = if sys.inputs.at("lang", default: "") == "tok" {
+  (pona, "Rei Hand Pona")
+} else {
+  (latin, "Rei Hand")
+}
 #let prose(size, body, fill: soft, weight: "regular") = text(
   font: "Montserrat", size: size * 1pt, fill: fill, weight: weight, body,
 )

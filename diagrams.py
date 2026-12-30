@@ -49,7 +49,7 @@ class Typst(Handler):
     def do_POST(self):
         document = self.rfile.read(int(self.headers["Content-Length"]))
         typst = subprocess.run(
-            ["typst", "compile", "--format", "svg", "-", "-"],
+            ["typst", "compile", "--format", "svg", "--input", f"lang={self.headers['X-Language']}", "-", "-"],
             cwd=LIBRARY, input=document, capture_output=True,
         )
         # The status is 200 either way: Hugo drops the body of any other

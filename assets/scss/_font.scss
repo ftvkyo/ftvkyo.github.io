@@ -46,6 +46,35 @@
     src: url("/fonts/ReiHandMono-Bold.otf") format("opentype");
 }
 
+// The ascent makes room for a cartouche under the letters above it
+
+@font-face {
+    font-family: 'ReiHandPona';
+    font-weight: 300;
+    font-display: swap;
+    size-adjust: 150%;
+    ascent-override: 112%;
+    src: url("/fonts/ReiHandPona-Light.otf") format("opentype");
+}
+
+@font-face {
+    font-family: 'ReiHandPona';
+    font-weight: 400;
+    font-display: swap;
+    size-adjust: 150%;
+    ascent-override: 112%;
+    src: url("/fonts/ReiHandPona-Regular.otf") format("opentype");
+}
+
+@font-face {
+    font-family: 'ReiHandPona';
+    font-weight: 700;
+    font-display: swap;
+    size-adjust: 150%;
+    ascent-override: 112%;
+    src: url("/fonts/ReiHandPona-Bold.otf") format("opentype");
+}
+
 // default.nix has these files: outside of `nix-shell`, Hugo leaves it to the installed fonts
 
 @font-face {
@@ -85,6 +114,9 @@
 }
 
 $font-heading: "ReiHand", "Montserrat", serif;
+
+// Words in Latin letters turn into glyphs, so only for text in toki pona
+$font-pona: "ReiHandPona", "ReiHand", "Montserrat", sans-serif;
 
 $font-prose: "Montserrat", sans-serif;
 $font-prose-hand: "ReiHand", "Montserrat", sans-serif;

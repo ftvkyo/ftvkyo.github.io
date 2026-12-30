@@ -16,6 +16,11 @@ locale = "ru"
 label = "Russian"
 weight = 1
 
+[languages.tok]
+locale = "tok"
+label = "Toki Pona"
+weight = 2
+
 
 [minify]
 minifyOutput = true
