@@ -25,10 +25,12 @@ A mistake says what it is and where, and goes away once it is fixed:
 
 `post.md` is in English, `post.ru.md` in Russian, and `post.tok.md` in toki pona.
 Posts link to their translations, and the menu leads to the English page where there is no other.
+Every page can change the language at the top, which leads to the home page where there is no translation.
 What the site itself says is in `i18n/`, and the format of dates in `config.toml`.
 
 Toki pona is written in Latin letters, and Rei Hand Pona draws them as sitelen pona:
 
+- A sentence is a line, without a full stop: lines stay as they are
 - `[sona olin nasin jan ala]` is a name in a cartouche, read by the first letters of its words
 - `pi(ilo sona)` stretches pi under the words
 - `<span lang="en">Edinburgh</span>` keeps words of another language in letters

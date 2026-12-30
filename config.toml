@@ -9,12 +9,12 @@ defaultContentLanguageInSubdir = false
 [languages.en-GB]
 locale = "en-GB"
 label = "English"
-weight = 0
+weight = 1
 
 [languages.ru]
 locale = "ru"
 label = "Русский"
-weight = 1
+weight = 2
 
 [languages.ru.params]
 dateFormat = "2 January 2006"
@@ -22,7 +22,7 @@ dateFormat = "2 January 2006"
 [languages.tok]
 locale = "tok"
 label = "toki pona"
-weight = 2
+weight = 3
 
 [languages.tok.params]
 dateFormat = "tenpo sike 2006 mun 1 suno 2"

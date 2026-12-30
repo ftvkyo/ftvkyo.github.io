@@ -5,5 +5,7 @@ $photo-side: 31rem;
 
 // The nav is just over 16em wide: shrink it on narrow screens so that it stays on one line
 $text-nav: min(1.5rem, (100vw - 2rem) / 16.5);
+// The Russian words are longer: just over 19em
+$text-nav-ru: min(1.5rem, (100vw - 2rem) / 19.5);
 $text-title: 1.5rem;
 $text-small: 0.875rem;

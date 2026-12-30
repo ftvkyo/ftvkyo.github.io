@@ -33,14 +33,20 @@ html[data-font="hand"] {
 
     font-family: f.$font-pona;
     line-height: normal;
-    // Below the glyphs, which reach under the baseline
-    text-underline-offset: 25%;
+    // Below the glyphs and the line of a long pi, for these not to break it
+    text-underline-offset: 42%;
+
+    // A sentence is a line of its own, instead of ending with a full stop
+    main p:not(nav p) {
+        white-space: pre-line;
+    }
 
     // Tags, links to translations, and <span lang> in posts
     [lang]:not([lang="tok"]) {
         --font-heading: #{f.$font-heading};
 
         font-family: var(--font-prose);
+        text-underline-offset: auto;
     }
 }
 
@@ -168,9 +174,19 @@ h6 {
 // Structural
 
 header {
-    nav {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+
+    .menu {
+        grid-column: 1 / -1;
+
         font-size: s.$text-nav;
         font-family: var(--font-heading);
+
+        html[lang="ru"] & {
+            font-size: s.$text-nav-ru;
+        }
 
         display: flex;
         flex-wrap: wrap;
@@ -202,6 +218,19 @@ header {
         }
     }
 
+    .languages {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 0.25em 1em;
+        margin-bottom: 1em;
+
+        @media (max-width: 40rem) {
+            grid-column: 1 / -1;
+            justify-content: center;
+        }
+    }
+
     // Keep the header's dimensions on toggling the font
     line-height: normal;
 
@@ -212,6 +241,10 @@ header {
         align-items: center;
         gap: 0.75em;
         margin-bottom: 1em;
+
+        @media (max-width: 40rem) {
+            grid-column: 1 / -1;
+        }
 
         // Wide enough to line up with the end of the nav instead
         @media (min-width: 40rem) {
