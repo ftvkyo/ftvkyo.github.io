@@ -42,9 +42,9 @@ html[data-font="hand"] {
     // Glyphs are larger than letters, and headings have room to be less so
     h1 {
         font-size: 1.6em;
-        // The margin and the height of a title in other languages, for its line to be in the same place
+        // The room above a title in other languages and its height, for its line to be in the same place
         min-height: calc(6rem + 1px);
-        margin-top: 0;
+        margin-top: -1rem;
         align-content: end;
     }
 
@@ -57,6 +57,19 @@ html[data-font="hand"] {
     h5,
     h6 {
         font-size: 1.1em;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: normal;
+    }
+
+    summary {
+        padding-top: 0.9em;
     }
 
     // A sentence is a line of its own, instead of ending with a full stop
@@ -168,10 +181,13 @@ h5,
 h6 {
     color: c.$pink;
     font-family: var(--font-heading);
+    line-height: s.$line-heading;
+    text-wrap: balance;
 }
 
 h1 {
-    margin: 1.5em 0 0.5em 0;
+    margin: 1.6rem 0 1rem 0;
+    font-size: 2rem;
     text-align: center;
     border-bottom: solid c.$pink 1px;
 }
@@ -181,7 +197,21 @@ h3,
 h4,
 h5,
 h6 {
-    margin: 2.5em 0 0.5em 0;
+    margin: 2.4em 0 0 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.17rem;
+}
+
+h4,
+h5,
+h6 {
+    font-size: 1rem;
 }
 
 // Print control
@@ -459,9 +489,43 @@ header {
 
 main {
     flex: 1;
+    padding-top: 1rem;
+
+    // Fewer letters on a line
+    @media screen and (min-width: 48rem) {
+        html:not([lang="tok"]) & {
+            font-size: s.$text-wide;
+        }
+    }
 
     p {
         margin: 1em 0;
+    }
+
+    // Keeps the lines at the same distance
+    sup {
+        line-height: 0;
+    }
+
+    :is(ul, ol):not(.cards, .tagcloud) > li + li,
+    li > :is(ul, ol) {
+        margin-top: 0.25rem;
+    }
+
+    // Closer to its heading than to the text before it
+    :is(h2, h3, h4, h5, h6) + :not(h2, h3, h4, h5, h6) {
+        margin-top: 0.5rem;
+    }
+
+    :is(h2, h3, h4, h5, h6) + :is(figure, .row, aside, table) {
+        margin-top: 1rem;
+    }
+
+    h2 + h3,
+    h3 + h4,
+    h4 + h5,
+    h5 + h6 {
+        margin-top: 1.25rem;
     }
 
     strong {
@@ -486,6 +550,7 @@ main {
         padding: 0.5em;
         border-radius: 5px;
         overflow-x: auto;
+        font-size: 1rem;
         line-height: normal;
     }
 
@@ -521,7 +586,7 @@ main {
 }
 
 footer {
-    margin: 1rem;
+    margin: 1rem 1rem 1.5rem;
     font-size: s.$text-small;
     text-align: center;
 }
@@ -531,7 +596,7 @@ footer a {
     align-items: center;
     gap: 0.5ch;
     width: fit-content;
-    margin: 0 auto 1rem;
+    margin: 0 auto 0.5rem;
 
     svg {
         width: 0.8em;
@@ -542,7 +607,7 @@ footer a {
 footer::before {
     content: "";
     display: block;
-    margin: 2rem auto;
+    margin: 3rem auto 1.25rem;
 
     $w: 7em;
     $h: 3em;
@@ -996,6 +1061,10 @@ aside {
 .cow {
     font-variant-ligatures: none;
 
+    pre {
+        margin-top: 0;
+    }
+
     // The handwritten cow is 26.5em wide: shrink it on narrow screens so that all of it is visible
     html[data-font="hand"] & pre {
         font-size: min(1rem, (100vw - 2rem) / 26.5);
@@ -1005,6 +1074,8 @@ aside {
 // Tags of all posts, above their list
 
 .tags {
+    font-size: 1rem;
+
     display: flex;
     flex-wrap: wrap;
     gap: 0.25em 1.25em;
@@ -1016,6 +1087,8 @@ aside {
 }
 
 .socials {
+    font-size: 1rem;
+
     padding: 0.5em 0.75em;
     margin: 0 0 1em 0.5em;
     border-left: dotted c.$grey-40 1px;
@@ -1056,6 +1129,8 @@ aside {
 }
 
 .metadata {
+    font-size: 1rem;
+
     .description {
         margin: 1em 0;
 
@@ -1094,6 +1169,8 @@ aside {
 }
 
 .info {
+    font-size: 1rem;
+
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -1103,14 +1180,22 @@ aside {
 
     color: c.$grey-80;
 
+    // The text wraps next to its icon, not under it
+    span {
+        display: flex;
+        gap: 0.5em;
+    }
+
     svg {
+        flex: none;
+
         position: relative;
-        top: 4px;
+        top: 2px;
 
         height: 1.2em;
         width: 1.2em;
 
-        margin: 0 0.25em;
+        margin-left: 0.25em;
     }
 
     @media print {
